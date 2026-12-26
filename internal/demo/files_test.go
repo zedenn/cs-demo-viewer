@@ -189,6 +189,11 @@ func wantLines(t *testing.T, what string, got, want []string) {
 func TestParseDemFile(t *testing.T) {
 	d := parseDem(t)
 	checkNukeRound(t, d)
+	for _, p := range d.Rounds[0].Frames[0].Players {
+		if p.Firearm == "" || p.Firearm == "Knife" || p.Firearm == "C4" {
+			t.Errorf("missing pistol with %s equipped: %+v", p.Weapon, p)
+		}
+	}
 	var bomb []int
 	for _, b := range d.Rounds[0].Bomb {
 		bomb = append(bomb, b.Action)
@@ -361,7 +366,7 @@ func TestLoadUnifiedFile(t *testing.T) {
 	}
 	r := d.Rounds[0]
 	for what, c := range map[string][2]any{
-		"state":    {r.Frames[1].Players[0], PlayerState{0, 6, 100, 10, 20, 30, 90, "AK-47", 9, 3200}},
+		"state":    {r.Frames[1].Players[0], PlayerState{0, 6, 100, 10, 20, 30, 90, "AK-47", 9, 3200, ""}},
 		"kills":    {r.Kills, []Kill{{Tick: 170, AtkIdx: 0, VicIdx: 1, Weapon: "AK-47", HS: true, ThroughSmoke: true, AtkX: 50, AtkY: 20, VicX: -50, VicY: -20, AssisterIdx: -1}}},
 		"bomb":     {r.Bomb, []BombAction{{150, 1, 1, 2, "B"}}},
 		"grenades": {r.Grenades, []Grenade{{120, 1272, 5, 7, 8, 0}}},

@@ -12,22 +12,20 @@ body{background:#0d1117;color:#e6edf3;font-family:'Segoe UI',system-ui,sans-seri
 #hdr-info{font-size:12px;color:#8b949e}
 #main{flex:1;display:flex;overflow:hidden}
 #canvas-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:#0d1117;position:relative;overflow:hidden}
-canvas{display:block;cursor:crosshair}
-#killfeed{position:absolute;top:10px;right:10px;pointer-events:none;width:260px;max-height:calc(100% - 20px);display:flex;flex-direction:column;gap:4px;overflow:clip}
-.kf-entry{background:rgba(13,17,23,0.88);border-left:3px solid #444;border-radius:0 5px 5px 0;padding:5px 9px;font-size:12px;display:flex;flex-direction:column;gap:2px;overflow:clip;max-width:100%}
-.kf-row1{display:flex;align-items:center;gap:5px;overflow:clip;max-width:100%}
-.kf-asst-sep{color:#6e7681;margin:0 2px;font-size:10px;flex-shrink:0}
-.kf-ct{border-left-color:#4fc3f7}.kf-t{border-left-color:#ff9800}.kf-bomb{border-left-color:#ffd700}
-.kf-name-atk{font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;min-width:0}.kf-name-vic{font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;min-width:0}
-
+canvas{display:block;cursor:default}
+#killfeed{position:absolute;top:10px;right:10px;pointer-events:none;width:350px;max-width:calc(100% - 90px);max-height:calc(100% - 20px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:3px;overflow:clip}
+.kf-entry{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:6px;flex:none;width:100%;padding:4px 8px;font-size:14px;line-height:18px;font-weight:600;color:#dedfe2}
+.kf-entry>.kf-name{text-align:right}
+.kf-entry>:nth-child(2){justify-self:center;max-width:100%}
+.kf-victim{display:flex;align-items:center;gap:5px;min-width:0}
+.kf-name,.kf-entry .kf-weapon{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kf-entry .kf-wico,.kf-entry .kf-weapon{color:inherit}
+.kf-entry .kf-wico svg,.kf-entry img{height:15px;width:auto;flex:none}
+.kf-entry img{filter:brightness(0) invert(87%)}
 .kf-weapon{color:#8b949e;font-size:11px}
 .kf-wico{display:inline-flex;align-items:center;margin:0 1px;flex-shrink:0;color:#8b949e}
-.kf-ico{display:inline-flex;align-items:center;flex-shrink:0}
-.kf-wico svg,.kf-ico svg{display:block;height:11px;width:auto}
+.kf-wico svg{display:block;height:11px;width:auto}
 .kf-wimg{display:block;height:18px;width:auto;flex-shrink:0}
-.kf-mico{display:block;height:16px;width:auto;flex-shrink:0}
-.ico-hs{color:#f85149}.ico-ns{color:#d29922}.ico-sm{color:#8b949e}.ico-bl{color:#f0c000}.ico-fa{color:#e8e870}
-.kf-time{color:#6e7681;font-size:10px;margin-left:auto}
 /* Health panel */
 #health-panel{width:240px;background:#161b22;border-left:1px solid #30363d;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden}
 .hp-side{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -38,7 +36,10 @@ canvas{display:block;cursor:crosshair}
 .hp-sub{display:flex;align-items:center;gap:4px}
 .hp-name{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;min-width:0;width:70px}
 .hp-bar-wrap{flex:1;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
-.hp-bar{height:100%;border-radius:3px;transition:width 0.1s}
+.hp-bar{height:100%;border-radius:3px}
+@media (prefers-reduced-motion:no-preference){
+  .hp-bar.animate{transition:width 160ms ease-out}
+}
 .hp-val{font-size:10px;font-weight:600;min-width:26px;text-align:right;flex-shrink:0}
 .hp-wep{font-size:10px;color:#8b949e;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .hp-armor{font-size:9px;font-weight:700;border-radius:3px;padding:1px 4px;flex-shrink:0}
@@ -57,7 +58,7 @@ canvas{display:block;cursor:crosshair}
 #draw-colors{display:none;gap:4px;align-items:center}
 #draw-tools.drawing #draw-colors{display:flex}
 canvas.drawing{cursor:cell}
-#tooltip{max-width:260px;overflow:hidden;text-overflow:ellipsis;position:absolute;background:rgba(13,17,23,0.92);border:1px solid #30363d;border-radius:4px;padding:4px 8px;font-size:11px;pointer-events:none;display:none;white-space:nowrap;z-index:10}
+#tooltip{max-width:min(260px,100%);width:max-content;overflow:hidden;text-overflow:ellipsis;position:absolute;background:rgba(13,17,23,0.92);border:1px solid #30363d;border-radius:4px;padding:4px 8px;font-size:11px;pointer-events:none;display:none;white-space:nowrap;z-index:10}
 #controls{padding:6px 16px 8px;background:#161b22;border-top:1px solid #30363d;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
 #controls-row{display:flex;align-items:center;gap:10px;min-height:32px}
 #strip-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
@@ -82,8 +83,18 @@ canvas.drawing{cursor:cell}
 .spd-btn:hover{background:#30363d;color:#e6edf3}
 .spd-btn.active{background:#1f6feb;border-color:#1f6feb;color:#fff}
 #tick-lbl{font-size:11px;color:#8b949e;min-width:90px;text-align:right}
-#event-marks{position:relative;height:4px;overflow:hidden;border-radius:2px}
-.ev-mark{position:absolute;top:0;width:2px;height:100%;border-radius:1px;pointer-events:none;transform:translateX(-50%)}
+/* The range thumb travels between points 7px from each end. */
+#event-marks{position:relative;margin:0 7px;height:13px;pointer-events:none}
+body.stack #event-marks{display:none}
+.ev-mark{position:absolute;top:0;width:12px;height:12px;transform:translateX(-50%);filter:drop-shadow(0 1px 1px #111)}
+.ev-mark svg{display:block;width:100%;height:100%}
+body:not(.stack) #timeline{
+  appearance:none;height:16px;
+  background:linear-gradient(to right,transparent var(--plant,100%),#c75d60 var(--plant,100%) var(--end,100%),transparent var(--end,100%)) center / calc(100% - 14px) 5px no-repeat,
+             linear-gradient(to right,#cdd0d5 var(--progress,0%),#51545b var(--progress,0%)) center / calc(100% - 14px) 5px no-repeat;
+}
+body:not(.stack) #timeline::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#f4f5f7;box-shadow:0 0 0 1px #222}
+body:not(.stack) #timeline::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#f4f5f7;box-shadow:0 0 0 1px #222}
 .hp-rnd-stats{font-size:10px;flex-shrink:0;display:flex;gap:5px;font-variant-numeric:tabular-nums}
 .hp-rnd-k{color:#7ee787;font-weight:600}.hp-rnd-d{color:#f85149}.hp-rnd-a{color:#8b949e}.hp-rnd-dmg{color:#d4a94e}
 /* Stacked rounds mode */
@@ -97,7 +108,7 @@ body.stack-pick .hp-row:hover{background:#1c2128}
 body.stack-pick #stack-pick{display:block}
 #stack-panel{display:none;flex-direction:column;flex:1;min-height:0}
 body.stack #stack-panel{display:flex}
-body.stack .hp-side,body.stack #killfeed,body.stack #alive-ctr,body.stack #score,body.stack #c4-timer{display:none !important}
+body.stack .hp-side,body.stack #killfeed,body.stack #alive-ctr,body.stack #c4-timer{display:none !important}
 .stk-hdr{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #30363d;flex-shrink:0}
 #stack-player{flex:1;min-width:0;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:4px;font-size:11px;padding:3px 4px}
 .stk-side{display:flex;gap:3px;flex-shrink:0}
@@ -140,6 +151,136 @@ body.stack-still #timers,body.stack-still .nav-btn,body.stack-still #play-btn,bo
 #util-win input::-moz-range-track{background:none}
 #util-win input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:14px;height:14px;border-radius:50%;border:none;background:#2ea043;cursor:pointer}
 #util-win input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;border:none;background:#2ea043;cursor:pointer}
+
+/* Custom replay layout. Leave canvas sizing to resizeCanvas. */
+body{height:100dvh;background:#131416;color:#eef0f3;font-variant-numeric:tabular-nums;--line:#313338;--panel:#1b1c20;--muted:#a3a6ae;--ct:#67baff;--t:#ffa452}
+#hdr,#controls{background:var(--panel);border-color:var(--line)}
+#hdr{position:relative;min-height:42px;padding:6px 1.4vw}
+#hdr h1{color:#f2f3f5;font-size:14px;letter-spacing:.03em}
+#hdr-info,#tick-lbl{color:var(--muted);font-size:11px}
+#timers{position:absolute;left:50%;transform:translateX(-50%);justify-content:center}
+#timers #round-timer{font-size:21px!important}
+#c4-timer{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap}
+#alive-ctr:before{content:"ALIVE";font-size:10px;letter-spacing:.12em;color:var(--muted);margin-right:10px}
+#main{--side:clamp(174px,19vw,286px);display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);grid-template-rows:minmax(0,1fr);padding:0 1vw;gap:0 .6vw;position:relative}
+#canvas-wrap{grid-area:1/2;background:transparent;min-width:0;min-height:0}
+#health-panel{display:contents}
+.hp-side{grid-area:1/1;align-self:center;max-height:100%;overflow:auto;scrollbar-width:thin;--team:var(--ct)}
+.hp-side+.hp-side{grid-column:3;--team:var(--t)}
+.hp-side-hdr{position:sticky;top:0;z-index:1;background:#131416;color:var(--team);font-size:clamp(10px,.8vw,13px);padding:6px 3px;letter-spacing:.04em;border:0;gap:6px}
+.hp-side-hdr span{margin-left:auto;font-size:23px;letter-spacing:0}
+.hp-row{--gear-height:19px;background:#202125;border:1px solid #2c2e33;border-radius:6px;padding:4px 5px 5px;margin-bottom:5px;gap:4px}
+.hp-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;position:relative;isolation:isolate;overflow:hidden;border-radius:4px;height:28px;padding:0 7px;gap:7px;background:#313338;color:#f5f6f7}
+.hp-bar{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--team) 36%,#15171a);border-radius:0;z-index:-1}
+.hp-name{width:auto;font-size:13px}
+.hp-val{font-size:12px;min-width:0;font-weight:700}
+.hp-money{font-size:12px;font-weight:600}
+.hp-gear{height:var(--gear-height)}
+.hp-row:has(.hp-gear:empty){opacity:.58}
+.hp-sub{padding:0 3px}
+.hp-wep{color:#d8dbe0;display:flex;align-items:center}
+.hp-wep .kf-wico{color:inherit;min-width:0}
+.hp-wep svg,#health-panel .hp-wep img{height:16px;max-width:100%;object-fit:contain}
+.hp-util{color:#8b949e;gap:4px}
+.hp-uico .kf-wico{margin:0}
+.hp-uico svg,#health-panel .hp-uico img{height:var(--gear-height)}
+.hp-uico img{filter:brightness(0) invert(60%)}
+.hp-rnd-stats{width:100%;gap:8px}
+.hp-rnd-stats span{color:var(--muted)}
+.hp-armor{background:#36383f;color:#ddd}
+body.stack-pick .hp-row:hover{border-color:var(--team)}
+#stack-pick{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--panel);z-index:2;max-width:45%;pointer-events:none}
+body.stack #main{grid-template-columns:minmax(0,1fr) max(245px,var(--side))}
+body.stack #canvas-wrap{grid-column:1}
+#stack-panel{grid-area:1/2;background:var(--panel);overflow:auto}
+#stack-list{min-height:64px}
+#controls{padding:7px 10px;gap:5px}
+#strip-row{display:grid;grid-template-columns:125px minmax(0,1fr) 125px;gap:8px}
+#round-strip{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:thin}
+#round-strip>*{flex:none}
+#filter-bar{position:relative;justify-self:end;margin:0}
+#filter-options,#draw-colors{position:absolute;bottom:calc(100% + 8px);z-index:12;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:7px}
+#filter-options{right:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;max-height:50dvh;overflow:auto}
+#filter-options .mode-btn{white-space:nowrap;height:24px}
+#filter-options .rnd-half{width:100%;height:1px;grid-column:1/-1;margin:2px 0}
+#filter-options .rnd-half:last-child{display:none}
+#draw-colors{left:0}
+#draw-tools{position:relative;inset:auto;justify-self:start;padding:0;border:0;background:transparent;gap:4px}
+#draw-tools button{height:22px;padding:0 7px;font-size:11px;white-space:nowrap}
+@media(pointer:coarse){#round-strip{scrollbar-width:none}}
+@media(max-width:600px){
+  #strip-row{grid-template-columns:auto minmax(0,1fr) 78px;gap:4px}
+  #draw-tools button{padding:0 4px}
+}
+@media(max-height:440px){
+  #controls-row{max-height:32dvh;overflow:auto}
+}
+#controls-row{flex-wrap:wrap;justify-content:center;gap:5px 10px;flex:none}
+#seek{order:-1;flex:0 0 100%}
+#timeline{accent-color:#e4e6eb;display:block}
+#tick-lbl{min-width:0;overflow-wrap:anywhere}
+:where(#controls) button:not(.active,.stk-on),#level-btn,#draw-tools button{border-color:#393b41;background:#26282d;color:#ced0d7}
+#controls button:hover,#draw-tools button:hover,#level-btn:hover{background:#393c42;color:white}
+#controls .rnd-btn.ct{border-bottom-color:var(--ct)}
+#controls .rnd-btn.t{border-bottom-color:var(--t)}
+#controls button.active,#controls #play-btn,#level-btn.lower,#draw-tools button.active{background:#eceef1;color:#17181b;border-color:#eceef1}
+#controls #play-btn{font-size:12px;font-weight:600}
+@media(max-width:1050px),(max-height:600px),(max-aspect-ratio:1/1){
+  .hp-row{padding:1px 4px;gap:1px;margin-bottom:1px;line-height:12px}
+  .hp-main{height:21px;padding:0 4px;gap:4px}
+  .hp-row{--gear-height:16px}
+  .hp-val,.hp-money{font-size:10px}
+  .hp-sub{padding:0;gap:3px}
+  .hp-util{gap:2px}
+  .hp-wep svg,#health-panel .hp-wep img{height:13px}
+  .hp-sub{line-height:11px}
+  .hp-armor{padding-block:0}
+  .hp-wep{display:flex;align-items:center}
+  .hp-side-hdr{padding-block:3px}
+  .hp-name{font-size:11px}
+  .hp-side-hdr{font-size:10px;letter-spacing:0;gap:3px}
+  .hp-side-hdr span{font-size:17px}
+  .hp-side-ico{display:none}
+  #hdr{min-height:32px;padding-block:3px}
+  #controls{gap:3px;padding-block:4px}
+  #controls-row{gap:4px}
+}
+@media(max-width:760px){
+  #hdr-info{display:none}
+  #main{--side:140px}
+  #c4-timer{left:calc(100% + 7px)}
+  .hp-side-hdr{font-size:9px}
+  .hp-util{gap:1px}
+  .hp-row{--gear-height:14px}
+  .spd-btn{padding:3px 4px}
+}
+@media(max-aspect-ratio:1/1),(max-width:580px){
+  #main,body.stack #main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) min(35dvh,302px);column-gap:5px}
+  #canvas-wrap,body.stack #canvas-wrap{grid-area:1/1/2/3}
+  .hp-side,.hp-side+.hp-side{grid-area:2/1;align-self:start}
+  .hp-side+.hp-side{grid-column:2}
+  #stack-panel{grid-area:2/1/3/3}
+  #alive-ctr:before{display:none}
+  #timers #round-timer{font-size:16px!important}
+  #c4-timer{font-size:10px!important}
+}
+@media(max-height:440px) and (min-width:500px) and (orientation:landscape){
+  .hp-row{padding:1px 3px;gap:0;line-height:11px}
+  .hp-rnd-stats{font-size:9px;line-height:10px}
+  .hp-side-hdr{font-size:8px}
+  .hp-main{height:17px}
+  .hp-util{gap:1px}
+  .hp-row{--gear-height:14px}
+  .hp-side-hdr{padding-block:1px}
+  #main,body.stack #main{grid-template-rows:minmax(0,1fr)}
+  #main{grid-template-columns:130px minmax(0,1fr) 130px}
+  #canvas-wrap,body.stack #canvas-wrap{grid-area:1/2}
+  .hp-side,.hp-side+.hp-side{grid-area:1/1;align-self:center}
+  .hp-side+.hp-side{grid-column:3}
+  body.stack #main{grid-template-columns: minmax(0,1fr) 230px}
+  body.stack #canvas-wrap{grid-column:1}
+  #stack-panel{grid-area:1/2}
+}
 </style>
 </head>
 <body>
@@ -152,12 +293,7 @@ body.stack-still #timers,body.stack-still .nav-btn,body.stack-still #play-btn,bo
     </div>
     <div id="timers" style="display:flex;flex-direction:row-reverse;align-items:baseline;gap:10px;min-width:52px">
       <div id="round-timer" style="font-size:17px;font-weight:700;color:#e6edf3;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1">1:55</div>
-      <div id="c4-timer" style="font-size:12px;font-weight:700;color:#ffd700;letter-spacing:.04em;font-variant-numeric:tabular-nums;display:none">C4 0:40.0</div>
-    </div>
-<div id="score" style="display:flex;gap:10px;font-size:13px;font-weight:600">
-      <span id="ct-score" style="color:#4fc3f7">CT 0</span>
-      <span style="color:#8b949e">—</span>
-      <span id="t-score" style="color:#ff9800">T 0</span>
+      <div id="c4-timer" style="font-size:12px;font-weight:700;color:#c9ab6a;letter-spacing:.04em;font-variant-numeric:tabular-nums;display:none">C4 0:40.0</div>
     </div>
   </div>
 </div>
@@ -166,27 +302,16 @@ body.stack-still #timers,body.stack-still .nav-btn,body.stack-still #play-btn,bo
     <canvas id="canvas"></canvas>
     <div id="killfeed"></div>
     <div id="level-btn" style="display:none" onclick="toggleLevel()">Upper</div>
-    <div id="draw-tools">
-      <button id="draw-btn" onclick="toggleDraw()" title="Draw on the map (D)">&#9998; Draw</button>
-      <div id="draw-colors">
-        <div class="draw-sw active" style="background:#ffd700" onclick="setDrawColor('#ffd700',this)"></div>
-        <div class="draw-sw" style="background:#f85149" onclick="setDrawColor('#f85149',this)"></div>
-        <div class="draw-sw" style="background:#4fc3f7" onclick="setDrawColor('#4fc3f7',this)"></div>
-        <div class="draw-sw" style="background:#7ee787" onclick="setDrawColor('#7ee787',this)"></div>
-        <div class="draw-sw" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></div>
-      </div>
-      <button onclick="clearDrawing()" title="Clear drawing (C)">Clear</button>
-    </div>
     <div id="tooltip"></div>
   </div>
   <div id="health-panel">
     <div id="stack-pick" class="stk-note">Click a player to stack their rounds.</div>
-    <div class="hp-side" style="border-bottom:1px solid #30363d">
-      <div class="hp-side-hdr" style="color:#4fc3f7"><svg class="hp-side-ico" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5L17 5v5.5C17 15 13.5 18.5 10 19.5 6.5 18.5 3 15 3 10.5V5z" fill="currentColor"/><circle cx="10" cy="8.5" r="2" fill="rgba(0,20,40,0.5)"/><path d="M6.5 14C6.5 11.8 8.1 10 10 10s3.5 1.8 3.5 4" fill="rgba(0,20,40,0.5)"/></svg>CT</div>
+    <div class="hp-side">
+      <div class="hp-side-hdr"><svg class="hp-side-ico" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5L17 5v5.5C17 15 13.5 18.5 10 19.5 6.5 18.5 3 15 3 10.5V5z" fill="currentColor"/><circle cx="10" cy="8.5" r="2" fill="rgba(0,20,40,0.5)"/><path d="M6.5 14C6.5 11.8 8.1 10 10 10s3.5 1.8 3.5 4" fill="rgba(0,20,40,0.5)"/></svg>Counter-Terrorists<span id="ct-score">0</span></div>
       <div id="hp-ct"></div>
     </div>
     <div class="hp-side">
-      <div class="hp-side-hdr" style="color:#ff9800"><svg class="hp-side-ico" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5C5.3 1.5 1.5 5 1.5 9.5c0 2.8 1.5 5.3 3.8 6.8V18h9.4v-1.7C17 14.8 18.5 12.3 18.5 9.5c0-4.5-3.8-8-8.5-8z" fill="currentColor"/><ellipse cx="7.5" cy="9" rx="1.8" ry="1.8" fill="rgba(0,0,0,0.5)"/><ellipse cx="12.5" cy="9" rx="1.8" ry="1.8" fill="rgba(0,0,0,0.5)"/><rect x="6.5" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/><rect x="9.2" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/><rect x="11.9" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/></svg>T</div>
+      <div class="hp-side-hdr"><svg class="hp-side-ico" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5C5.3 1.5 1.5 5 1.5 9.5c0 2.8 1.5 5.3 3.8 6.8V18h9.4v-1.7C17 14.8 18.5 12.3 18.5 9.5c0-4.5-3.8-8-8.5-8z" fill="currentColor"/><ellipse cx="7.5" cy="9" rx="1.8" ry="1.8" fill="rgba(0,0,0,0.5)"/><ellipse cx="12.5" cy="9" rx="1.8" ry="1.8" fill="rgba(0,0,0,0.5)"/><rect x="6.5" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/><rect x="9.2" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/><rect x="11.9" y="15" width="1.5" height="2" rx="0.3" fill="rgba(0,0,0,0.4)"/></svg>Terrorists<span id="t-score">0</span></div>
       <div id="hp-t"></div>
     </div>
     <div id="stack-panel">
@@ -215,7 +340,21 @@ body.stack-still #timers,body.stack-still .nav-btn,body.stack-still #play-btn,bo
   </div>
 </div>
 <div id="controls">
-  <div id="strip-row"><div id="round-strip"></div><div id="filter-bar"></div></div>
+  <div id="strip-row">
+    <div id="draw-tools">
+      <button id="draw-btn" onclick="toggleDraw()" title="Draw on the map (D)">&#9998; Draw</button>
+      <div id="draw-colors">
+        <div class="draw-sw active" style="background:#ffd700" onclick="setDrawColor('#ffd700',this)"></div>
+        <div class="draw-sw" style="background:#f85149" onclick="setDrawColor('#f85149',this)"></div>
+        <div class="draw-sw" style="background:#4fc3f7" onclick="setDrawColor('#4fc3f7',this)"></div>
+        <div class="draw-sw" style="background:#7ee787" onclick="setDrawColor('#7ee787',this)"></div>
+        <div class="draw-sw" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></div>
+      </div>
+      <button onclick="clearDrawing()" title="Clear drawing (C)">Clear</button>
+    </div>
+    <div id="round-strip"></div>
+    <div id="filter-bar"></div>
+  </div>
   <div id="controls-row">
   <div class="round-nav">
     <button class="nav-btn" onclick="stepRound(-1)">&#9664;</button>
@@ -223,7 +362,7 @@ body.stack-still #timers,body.stack-still .nav-btn,body.stack-still #play-btn,bo
     <button class="nav-btn" onclick="stepRound(1)">&#9654;</button>
   </div>
   <button id="play-btn" onclick="togglePlay()">&#9654; Play</button>
-  <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+  <div id="seek">
     <input type="range" id="timeline" min="0" max="1000" value="0" oninput="onScrub(this.value)">
     <div id="util-win">
       <div class="rail"></div><div id="util-span"></div>
@@ -249,16 +388,16 @@ let DEMO;
 const DEMO_GZ = "/*INJECT_DATA*/";
 
 // ── Data format helpers ───────────────────────────────────────────────────────
-// PlayerState array: [idx, flags, hp, x, y, z, yaw, weapon, utility, money]
+// PlayerState array: [idx, flags, hp, x, y, z, yaw, weapon, utility, money, optional carried firearm]
 // flags bits: 0=dead, 1=T(vs CT), 2=bomb carrier, 3=has kevlar, 4=has helmet
 // utility bits: 0=smoke, 1=HE, 2-3=flash count (0-2), 4=molotov/incendiary, 5=decoy
-const PS_IDX=0, PS_FLAGS=1, PS_HP=2, PS_X=3, PS_Y=4, PS_Z=5, PS_YAW=6, PS_WEP=7, PS_UTIL=8, PS_MONEY=9;
+const PS_IDX=0, PS_FLAGS=1, PS_HP=2, PS_X=3, PS_Y=4, PS_Z=5, PS_YAW=6, PS_WEP=7, PS_UTIL=8, PS_MONEY=9, PS_FIREARM=10;
 // Name labels are cut by rendered width, not by character count: some glyphs
 // (wide ligatures, full-width scripts) are many times wider than a Latin letter.
 // Expects ctx.font to be set already. Cached per name and font size.
 const LABEL_MAX_CHARS = 9, LABEL_MAX_EM = 5.5;
 const labelCache = new Map();
-function fitLabel(name, fontSize) {
+function fitLabel(ctx, name, fontSize) {
   const key = fontSize + '|' + name;
   let out = labelCache.get(key);
   if (out !== undefined) return out;
@@ -278,13 +417,6 @@ function psAlive(ps)  { return !(ps[PS_FLAGS] & 1); }
 function psBomb(ps)   { return !!(ps[PS_FLAGS] & 4); }
 function psKevlar(ps) { return !!(ps[PS_FLAGS] & 8); }
 function psHelmet(ps) { return !!(ps[PS_FLAGS] & 16); }
-
-// Round time: seconds elapsed from freeze-end tick
-function roundTimeFmt(round, tick) {
-  if (!round || !round.fe) return '';
-  const secs = Math.max(0, Math.floor((tick - round.fe) / 64));
-  return Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-}
 
 // Kill array: [tick, atkIdx, vicIdx, weapon, hs(0/1), atkX, atkY, vicX, vicY, assisterIdx, flashAssist(0/1), noScope(0/1), throughSmoke(0/1), attackerBlind(0/1)]
 const K_TICK=0,K_ATK=1,K_VIC=2,K_WEP=3,K_HS=4,K_AX=5,K_AY=6,K_VX=7,K_VY=8,K_ASST=9,K_FASST=10,K_NS=11,K_TSMOKE=12,K_BLIND=13,K_WB=14;
@@ -319,9 +451,9 @@ const BLIND_EMPTY_RGB   = [139, 148, 158]; // emptied part of the dot of a fully
 const BLIND_FULL_TICKS  = 160;             // blindness left (2.5 s) from which a player dot is fully white
 const DEAD_COLOR        = '#555';
 const PLAYER_R          = 8;
-const DIR_LEN           = 18;
 const KILL_FLASH_TICKS  = 48;
-const KILL_FEED_MAX     = 8;
+const FEED_HOLD_TICKS   = 20 * 64;
+const FEED_FADE_TICKS   = 64;
 const SMOKE_WORLD_R     = 170;
 const MOLOTOV_WORLD_R   = 120;
 const GREN_FADE_TICKS   = 64;
@@ -338,7 +470,6 @@ const TRAIL_COLORS = [
   'rgba(255,170,50,1)',   // 5: T smoke         — amber
 ];
 
-const GREN_FEED_LABELS = ['Smoke', 'Flash', 'HE', 'Molotov', 'CT Smoke', 'T Smoke'];
 const NADE_FEED_COLORS = ['#aaa', '#e8e870', '#78e648', '#ff7820', '#50b4ff', '#ffaa32'];
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -422,10 +553,10 @@ let radarLowerReady = false;
   const buf = await new Response(ds.readable).arrayBuffer();
   DEMO = JSON.parse(new TextDecoder().decode(buf));
 
-  radarImg.onload = () => { radarReady = true; render(); };
+  radarImg.onload = () => { radarReady = true; includeRadar(radarImg); };
   radarImg.src = DEMO.radar;
   if (DEMO.has_lower) {
-    radarLowerImg.onload = () => { radarLowerReady = true; };
+    radarLowerImg.onload = () => { radarLowerReady = true; includeRadar(radarLowerImg); };
     radarLowerImg.src = DEMO.radar_lower;
   }
 
@@ -442,36 +573,118 @@ let radarLowerReady = false;
   resizeCanvas();
   // Not the window's resize event: the controls also change height when the filter opens.
   new ResizeObserver(resizeCanvas).observe(document.getElementById('canvas-wrap'));
+  // DPR can change while paused without a resize or media-query event.
+  setInterval(() => {
+    if (canvasDpr !== (window.devicePixelRatio || 1)) resizeCanvas();
+  }, 250);
   canvas.addEventListener('mousemove', onMouseMove);
 })();
 
 // ── Resize ────────────────────────────────────────────────────────────────────
+// Measure each PNG once. Ignore faint background pixels and the thin frame
+// around some exports. Both floors share a single normalized radar space.
+let bounds = null;
+let radarSize = 1, centerX = .5, centerY = .5;
+function includeRadar(img) {
+  const scan = document.createElement('canvas');
+  const w = scan.width = img.naturalWidth, h = scan.height = img.naturalHeight;
+  const g = scan.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const pixels = g.getImageData(0, 0, w, h).data;
+  const rim = Math.floor(Math.min(w, h) / 300);
+  let left = w, top = h, right = 0, bottom = 0;
+  for (let y = rim; y < h - rim; y++) {
+    for (let x = rim; x < w - rim; x++) {
+      if (pixels[4 * (y * w + x) + 3] < 16) continue;
+      left = Math.min(left, x);
+      right = Math.max(right, x + 1);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y + 1);
+    }
+  }
+  if (left < right && top < bottom) {
+    bounds ??= {left:1, top:1, right:0, bottom:0};
+    bounds.left = Math.min(bounds.left, (left - rim) / w);
+    bounds.right = Math.max(bounds.right, (right + rim) / w);
+    bounds.top = Math.min(bounds.top, (top - rim) / h);
+    bounds.bottom = Math.max(bounds.bottom, (bottom + rim) / h);
+  }
+  resizeCanvas();
+}
+
+let viewWidth = 0, viewHeight = 0, canvasDpr = 1;
 function resizeCanvas() {
   const wrap = document.getElementById('canvas-wrap');
-  const sz = Math.min(wrap.clientWidth, wrap.clientHeight);
-  canvas.width = sz;
-  canvas.height = sz;
+  const w = viewWidth = wrap.clientWidth;
+  const h = viewHeight = wrap.clientHeight;
+  if (!w || !h) return;
+
+  // Only the backing store uses device pixels. Account for rounding at fractional DPR.
+  canvasDpr = window.devicePixelRatio || 1;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  canvas.width = Math.max(1, Math.round(w * canvasDpr));
+  canvas.height = Math.max(1, Math.round(h * canvasDpr));
+  ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
+  const {left, top, right, bottom} = bounds || {left:0, top:0, right:1, bottom:1};
+  centerX = (left + right) / 2;
+  centerY = (top + bottom) / 2;
+  // Leave room for labels and markers while keeping the full PNG isotropic.
+  const shortSide = Math.min(w, h);
+  const pad = Math.min(shortSide * .08, Math.max(20, shortSide * .04));
+  const size = Math.min((w - 2 * pad) / (right - left), (h - 2 * pad) / (bottom - top));
+  panX *= size / radarSize;
+  panY *= size / radarSize;
+  radarSize = size;
   clampPan();
   render();
 }
 
 // ── Coordinates ───────────────────────────────────────────────────────────────
+function n2c(nx, ny) {
+  const size = radarSize * zoom;
+  return [(nx - centerX) * size + viewWidth / 2 + panX,
+          (ny - centerY) * size + viewHeight / 2 + panY];
+}
+
+function c2n(cx, cy) {
+  const size = radarSize * zoom;
+  return [(cx - viewWidth / 2 - panX) / size + centerX,
+          (cy - viewHeight / 2 - panY) / size + centerY];
+}
+
 function w2c(wx, wy) {
-  const m = DEMO.meta, cs = canvas.width / RADAR_SIZE;
-  const bx = ((wx - m.pos_x) / m.scale) * cs;
-  const by = ((m.pos_y - wy) / m.scale) * cs;
-  const cx = canvas.width / 2, cy = canvas.height / 2;
-  return [(bx - cx) * zoom + cx + panX, (by - cy) * zoom + cy + panY];
+  const m = DEMO.meta;
+  return n2c((wx - m.pos_x) / m.scale / RADAR_SIZE, (m.pos_y - wy) / m.scale / RADAR_SIZE);
 }
 
 function worldRToPx(worldR) {
-  return zoom * (worldR / DEMO.meta.scale) * (canvas.width / RADAR_SIZE);
+  return zoom * (worldR / DEMO.meta.scale) * (radarSize / RADAR_SIZE);
 }
 
 function clampPan() {
-  const maxPan = canvas.width / 2 * (zoom - 1);
-  panX = Math.max(-maxPan, Math.min(maxPan, panX));
-  panY = Math.max(-maxPan, Math.min(maxPan, panY));
+  const maxX = viewWidth / 2 * (zoom - 1);
+  const maxY = viewHeight / 2 * (zoom - 1);
+  panX = Math.max(-maxX, Math.min(maxX, panX));
+  panY = Math.max(-maxY, Math.min(maxY, panY));
+}
+
+function placeTooltip(x, y, gap) {
+  tooltip.style.display = 'block';
+  const w = tooltip.offsetWidth;
+  const left = x + gap + w <= viewWidth ? x + gap : x - gap - w;
+  tooltip.style.left = Math.max(0, left) + 'px';
+  tooltip.style.top = Math.max(0, Math.min(y - 10, viewHeight - tooltip.offsetHeight)) + 'px';
+}
+
+function drawRadar() {
+  ctx.clearRect(0, 0, viewWidth, viewHeight);
+  const img = (showLower && radarLowerReady) ? radarLowerImg : radarImg;
+  const [x, y] = n2c(0, 0);
+  ctx.drawImage(img, x, y, radarSize * zoom, radarSize * zoom);
 }
 
 // ── Grenade in-flight position ────────────────────────────────────────────────
@@ -518,7 +731,7 @@ function interpPlayers(round, fp) {
       Math.round(lerp(ps0[PS_X], ps1[PS_X], t)),
       Math.round(lerp(ps0[PS_Y], ps1[PS_Y], t)),
       Math.round(lerp(ps0[PS_Z], ps1[PS_Z], t)),
-      ps1[PS_YAW], ps1[PS_WEP], ps1[PS_UTIL], ps1[PS_MONEY],
+      ps1[PS_YAW], ps1[PS_WEP], ps1[PS_UTIL], ps1[PS_MONEY], ps1[PS_FIREARM],
     ];
   });
 }
@@ -560,25 +773,293 @@ function currentTick(round, fp) {
   return Math.round(lerp(f0.tick, f1.tick, t));
 }
 
+// Reuse the embedded inventory art. Decode each silhouette once, including
+// when the replay is paused on a player's first appearance with that weapon.
+const markerWeapons = new Map();
+function markerWeapon(weapon, team) {
+  if (!weapon) return null;
+  const key = weapon.startsWith('Knife') ? 'Knife_' + team : WEP_ALIAS[weapon] || weapon;
+  if (markerWeapons.has(key)) return markerWeapons.get(key);
+  let src = WEP_IMGS[key];
+  const svg = WEP_SVG_ICONS[key] || (!src && WEP_SVGS[WEP_CAT[key]]);
+  if (svg) {
+    const art = svg.replace('<svg viewBox', '<svg xmlns="http://www.w3.org/2000/svg" viewBox')
+                   .replaceAll('currentColor', '#d2d6dc');
+    src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(art);
+  }
+  if (!src) return null;
+  const img = new Image();
+  markerWeapons.set(key, img);
+  img.onload = () => { if (!playing) render(); };
+  img.src = src;
+  return img;
+}
+
+function drawC4(ctx, x, y, size, color, planted, label) {
+  const width = planted ? size * 1.5 : size;
+  const height = planted ? size * .8 : size;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = '#17191d';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.rect(x - width/2, y - height/2, width, height);
+  ctx.fill();
+  ctx.stroke();
+  ctx.font = `bold ${size * (planted ? .5 : .56)}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#101216';
+  ctx.fillText(label, x, y, width - 3);
+  ctx.restore();
+}
+
+const flame = new Path2D('M0 -10 C1 -4 -6 -3 -5 1 Q-7 0 -7 -3 C-12 11 8 13 7 1 Q7 -3 4 -5 Q5 -1 3 0 Q4 -6 0 -10Z');
+const ember = new Path2D('M0 6 Q-5 5 0 -2 Q5 5 0 6Z');
+function drawFlame(x, y, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  const size = Math.max(.75, Math.min(1.4, scale));
+  ctx.scale(size, size);
+  ctx.lineWidth = 1.3;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#612818';
+  ctx.stroke(flame);
+  ctx.fillStyle = '#ff832e';
+  ctx.fill(flame);
+  ctx.fillStyle = '#ffe199';
+  ctx.fill(ember);
+  ctx.restore();
+}
+
+// Fire trails share a type. Look back through the last second of held items
+// to distinguish the bottle from the canister, including picked-up grenades.
+function projectileWeapon(round, tr) {
+  if (tr[TR_TYPE] === GT_HE) return 'HE Grenade';
+  if (tr[TR_TYPE] === GT_FLASH) return 'Flashbang';
+  if (tr[TR_TYPE] !== GT_MOLOTOV) return 'Smoke Grenade';
+  const tick = tr[TR_ST];
+  for (let i = Math.floor(framePosAtTick(round, tick)); i >= 0; i--) {
+    const f = round.frames[i];
+    if (f.tick < tick - 64) break;
+    const w = f.p.find(p => p[PS_IDX] === tr[TR_THROWER])?.[PS_WEP];
+    if (w === 'Incendiary Grenade' || w === 'Molotov Cocktail' || w === 'Molotov') return w;
+  }
+  return 'Molotov Cocktail';
+}
+
+function drawProjectile(weapon, x, y, scale) {
+  const img = markerWeapon(weapon);
+  if (!img?.naturalWidth) return;
+  const h = Math.max(15, Math.min(24, 18 * scale));
+  const w = h * img.naturalWidth / img.naturalHeight;
+  ctx.save();
+  ctx.shadowColor = '#101216';
+  ctx.shadowBlur = 3 * canvasDpr;
+  ctx.drawImage(img, x - w/2, y - h/2, w, h);
+  ctx.restore();
+}
+
+function drawPlayerLabels(ctx, markers, r) {
+  ctx.save();
+  const font = Math.max(9, Math.min(13, r * 1.8));
+  ctx.font = `400 ${font}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const gap = r * 2 + 1;
+  const pillH = font + 4;
+  const iconH = font * 1.18;
+  for (const {ps, x, y, color, roundNumber} of markers) {
+    const label = roundNumber ?? fitLabel(ctx, DEMO.players[ps[PS_IDX]]?.name || '?', font);
+    const pillW = Math.ceil(ctx.measureText(label).width) + 8;
+    const top = y - gap - pillH;
+    const img = markerWeapon(ps[PS_WEP], psTeam(ps));
+    if (img?.naturalWidth) {
+      const iconW = iconH * Math.min(3.6, img.naturalWidth / img.naturalHeight);
+      ctx.save();
+      ctx.shadowColor = '#10151b';
+      ctx.shadowBlur = 2 * canvasDpr;
+      ctx.globalAlpha = .85;
+      ctx.drawImage(img, x - iconW/2, top - iconH - 2, iconW, iconH);
+      ctx.restore();
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x - pillW/2, top, pillW, pillH, 4);
+    ctx.fill();
+    ctx.fillStyle = '#10151b';
+    ctx.fillText(label, x, top + pillH/2);
+  }
+  ctx.restore();
+}
+
+function playerRadius(sc) {
+  return Math.max(5, PLAYER_R * sc) * .6;
+}
+
+let distantPlayers;
+function drawMarkerLayers(markers, distant, radius, lw) {
+  // Composite the entire opposite floor once so overlapping fills, outlines
+  // and labels stay at 25% opacity. Draw the selected floor on top.
+  if (distant.length) {
+    const layer = distantPlayers ??= document.createElement('canvas').getContext('2d');
+    if (layer.canvas.width !== canvas.width) layer.canvas.width = canvas.width;
+    if (layer.canvas.height !== canvas.height) layer.canvas.height = canvas.height;
+    layer.setTransform(ctx.getTransform());
+    layer.clearRect(0, 0, viewWidth, viewHeight);
+    drawLivingPlayers(layer, distant, radius, lw);
+    ctx.save();
+    ctx.resetTransform();
+    ctx.globalAlpha = .25;
+    ctx.drawImage(layer.canvas, 0, 0);
+    ctx.restore();
+  }
+  drawLivingPlayers(ctx, markers, radius, lw);
+}
+
+function drawLivingPlayers(ctx, markers, radius, lw) {
+  drawPlayerLabels(ctx, markers, radius);
+  for (const {ps, x:cx, y:cy, round, tick, yaw} of markers) {
+    const shots = round.shots || [];
+    // The pointer shares the dot's white rim. Canvas Y runs downwards.
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-yaw * Math.PI / 180);
+    ctx.beginPath();
+    ctx.moveTo(radius * .45, -radius * .8);
+    ctx.lineTo(radius * 1.95, 0);
+    ctx.lineTo(radius * .45, radius * .8);
+    ctx.closePath();
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.restore();
+
+    // Circle: filled from the bottom up to the player's health, white while blind
+    const hpF   = Math.max(0, Math.min(1, ps[PS_HP] / 100));
+    const blind = blindLeft(round, ps[PS_IDX], tick);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fillStyle   = dotEmpty(blind);
+    ctx.fill();
+    // Dark edge under the outline, so that overlapping dots of one team stay apart
+    ctx.strokeStyle = 'rgba(13,17,23,0.75)';
+    ctx.lineWidth   = radius * .25 + 1;
+    ctx.stroke();
+    if (hpF > 0) {
+      const a = Math.acos(1 - 2 * hpF);  // half-angle of the filled segment
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, Math.PI / 2 - a, Math.PI / 2 + a);
+      ctx.fillStyle = dotFill(psTeam(ps), blind);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth   = radius * .25;
+    ctx.stroke();
+
+    // C4 carrier indicator
+    if (psBomb(ps)) {
+      const br2 = Math.max(4, radius * .8);
+      ctx.beginPath();
+      ctx.arc(cx + radius * 1.1, cy - radius * 1.1, br2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd700';
+      ctx.fill();
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.font = `bold ${Math.max(6, radius * 1.2)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#000';
+      ctx.fillText('C', cx + radius * 1.1, cy - radius * 1.1);
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'start';
+    }
+
+    // Shoot flash
+    const recentShot = shots.find(
+      s => s[SH_PIDX] === ps[PS_IDX] && tick - s[SH_TICK] >= 0 && tick - s[SH_TICK] < SHOOT_FLASH_TICKS
+    );
+    if (recentShot) {
+      const age = tick - recentShot[SH_TICK];
+      const alpha = 1 - age / SHOOT_FLASH_TICKS;
+      const flashR = radius * (1.3 + age / SHOOT_FLASH_TICKS * 1.2);
+      ctx.beginPath();
+      ctx.arc(cx, cy, flashR, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255,255,180,${alpha.toFixed(2)})`;
+      ctx.lineWidth = Math.max(1, lw * 1.5);
+      ctx.stroke();
+    }
+  }
+}
+
 // ── Render ────────────────────────────────────────────────────────────────────
+// Replays store only XY for utility and C4. Infer a fixed floor from the
+// event frame, never from the playback cursor or the currently selected floor.
+const roundFloors = new WeakMap();
+function eventFloors(round) {
+  if (roundFloors.has(round)) return roundFloors.get(round);
+  const floors = new Map();
+  const playersAt = tick => round.frames.length ? round.frames[Math.floor(framePosAtTick(round, tick))].p : [];
+  const lower = ps => ps ? ps[PS_Z] < DEMO.lower_z_max : undefined;
+  const throwFloor = (tick, idx) => lower(playersAt(tick).find(p => p[PS_IDX] === idx));
+  const trails = round.trails || [];
+  for (const tr of trails) floors.set(tr, throwFloor(tr[TR_ST], tr[TR_THROWER]));
+
+  // Smoke projectiles can coexist for several seconds. Match by kind, lifetime
+  // and landing position, allowing a sample of slack at the destruction tick.
+  for (const g of round.grenades || []) {
+    let best = Infinity, match;
+    for (const tr of trails) {
+      if (NADE_TR_CAT[tr[TR_TYPE]] !== NADE_TR_CAT[g[GR_TYPE]]) continue;
+      if (g[GR_THROWER] >= 0 && tr[TR_THROWER] !== g[GR_THROWER]) continue;
+      if (g[GR_ST] < tr[TR_ST] || g[GR_ST] > tr[TR_ET] + 16) continue;
+      const end = tr[TR_PTS]?.at(-1);
+      if (!end) continue;
+      const distance = Math.hypot(end[TR_PT_X] - g[GR_X], end[TR_PT_Y] - g[GR_Y]);
+      if (g[GR_THROWER] < 0 && distance > STACK_NADE_R) continue;
+      if (distance < best) { best = distance; match = tr; }
+    }
+    floors.set(g, floors.get(match) ?? throwFloor(g[GR_ST], g[GR_THROWER]));
+  }
+
+  // Defuse and explosion events reuse the planted position, even after the
+  // planter leaves. Prefer a nearby carrier, then the closest living player.
+  let planted;
+  for (const ba of round.bomb || []) {
+    const act = ba[BA_ACT];
+    if (act === 6) { planted = undefined; continue; }
+    if (act === 0 || act === 1 || act === 5 || planted === undefined) {
+      const distance = p => Math.hypot(p[PS_X] - ba[BA_X], p[PS_Y] - ba[BA_Y]);
+      const near = playersAt(ba[BA_TICK]).filter(p => psAlive(p) && distance(p) <= 128)
+        .sort((a,b) => distance(a) - distance(b));
+      const floor = lower(near.find(psBomb) || near[0]);
+      planted = act === 1 ? floor ?? planted : floor;
+    }
+    floors.set(ba, planted);
+  }
+  roundFloors.set(round, floors);
+  return floors;
+}
+
+// With no reliable player sample, keep the original visibility on both floors.
+function onRadarFloor(lower) {
+  return lower === undefined || lower === showLower;
+}
+
 function renderScene() {
   if (!radarReady) return;
-  const sz = canvas.width;
-  ctx.clearRect(0, 0, sz, sz);
-
-  const img = (showLower && radarLowerReady) ? radarLowerImg : radarImg;
-  const imgX = canvas.width / 2 * (1 - zoom) + panX;
-  const imgY = canvas.height / 2 * (1 - zoom) + panY;
-  ctx.drawImage(img, imgX, imgY, sz * zoom, sz * zoom);
+  drawRadar();
 
   const round = DEMO.rounds[roundIdx];
   if (!round || round.frames.length === 0) return;
 
   const tick    = currentTick(round, framePos);
   const players = interpPlayers(round, framePos);
-  const sc      = sz / RADAR_SIZE;
+  const floors = DEMO.has_lower ? eventFloors(round) : null;
+  const sc      = radarSize / RADAR_SIZE;
   const r       = Math.max(5, Math.round(PLAYER_R * sc));
-  const dLen    = Math.round(DIR_LEN * sc);
   const lw      = Math.max(1.5, sc * 1.5);
 
   // ── Kill flashes ────────────────────────────────────────────────────────────
@@ -601,6 +1082,7 @@ function renderScene() {
 
   // ── In-flight grenade projectiles ───────────────────────────────────────────
   for (const tr of (round.trails || [])) {
+    if (floors && !onRadarFloor(floors.get(tr))) continue;
     let pts2 = tr[TR_PTS];
     if (!pts2 || pts2.length < 2) continue;
     // Velocity-based landing: last trajectory point with significant displacement.
@@ -647,31 +1129,11 @@ function renderScene() {
     const pos = interpPts(pts2, tr[TR_ST], tick);
     if (!pos) continue;
     const [gx, gy] = w2c(pos[0], pos[1]);
-    const color = TRAIL_COLORS[tr[TR_TYPE]] || 'rgba(200,200,200,1)';
-    const pr = Math.max(4, Math.round(5 * sc));
-    const pulse = 0.5 + 0.5 * Math.sin(tick / 4 * Math.PI);
-    ctx.save();
-    // Pulsing ring
-    ctx.globalAlpha = pulse * 0.7;
-    ctx.beginPath();
-    ctx.arc(gx, gy, pr * (1.6 + 0.6 * pulse), 0, Math.PI * 2);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = Math.max(1.5, sc * 1.5);
-    ctx.stroke();
-    // Solid core dot
-    ctx.globalAlpha = 1;
-    ctx.beginPath();
-    ctx.arc(gx, gy, pr, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-    ctx.lineWidth = Math.max(1, sc);
-    ctx.stroke();
-    ctx.restore();
+    drawProjectile(projectileWeapon(round, tr), gx, gy, sc);
   }
 
   // ── Active smokes ───────────────────────────────────────────────────────────
-  const grenades = round.grenades || [];
+  const grenades = floors ? (round.grenades || []).filter(g => onRadarFloor(floors.get(g))) : (round.grenades || []);
   for (const g of grenades) {
     const gt = g[GR_TYPE];
     if (gt !== GT_SMOKE && gt !== GT_SMOKE_CT && gt !== GT_SMOKE_T) continue;
@@ -711,6 +1173,7 @@ function renderScene() {
     ctx.strokeStyle = 'rgba(255,140,40,0.75)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
+    drawFlame(gx, gy, sc);
   }
 
   // ── HE / Flash bursts ───────────────────────────────────────────────────────
@@ -741,62 +1204,43 @@ function renderScene() {
   }
 
   // ── Active bomb ─────────────────────────────────────────────────────────────
-  // act: 0=plant_begin, 1=planted, 2=defuse_begin, 3=defused, 4=exploded, 5=dropped, 6=pickup
-  const bomb = round.bomb || [];
-  let lastBomb = null;
-  for (const ba of bomb) {
-    if (ba[BA_TICK] <= tick) lastBomb = ba;
+  // Rebuild state at the cursor so seeking across a cancelled defuse works both ways.
+  // A defuse changes the color, never the deadline set by the plant.
+  let plant = null, lastBomb = null;
+  for (const ba of (round.bomb || [])) {
+    if (ba[BA_TICK] > tick) continue;
+    if (ba[BA_ACT] === 1) plant = ba;
+    if (ba[BA_ACT] === 7) {
+      if (lastBomb?.[BA_ACT] === 2) lastBomb = plant;
+    } else {
+      lastBomb = ba;
+    }
   }
-  // Show bomb dot when: dropped(5), planting(0), planted(1), defusing(2), exploded(4)
-  // Hide when: picked up (6) — carrier draws the icon on the player dot instead
-  const bombVisible = lastBomb !== null && lastBomb[BA_ACT] !== 6 &&
-    !(lastBomb[BA_ACT] === 1 && false); // always show planted
-  if (bombVisible) {
+  const bombTicks = plant ? Math.max(0, plant[BA_TICK] + 2560 - tick) : null;
+  if (lastBomb && lastBomb[BA_ACT] !== 6 && (!floors || onRadarFloor(floors.get(lastBomb)))) {
     const act = lastBomb[BA_ACT];
     // color by state
     const bombColors = ['#ffd700','#ffd700','#4fc3f7','#2ea043','#f85149','#e6a817','#888'];
     const bombColor  = bombColors[act] || '#ffd700';
-    {
-      const [bx, by] = w2c(lastBomb[BA_X], lastBomb[BA_Y]);
-      const br = Math.max(5, Math.round(7 * sc));
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fillStyle = bombColor;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-      ctx.lineWidth = Math.max(1, sc);
-      ctx.stroke();
-      ctx.font = `bold ${Math.max(8, Math.round(9 * sc))}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#000';
-      ctx.fillText('B', bx, by);
-      // Bomb timer countdown after planting (40 s = 2560 ticks)
-      if (act === 1 || act === 2) {
-        const remTicks = Math.max(0, lastBomb[BA_TICK] + 2560 - tick);
-        const remSecs = (remTicks / 64).toFixed(1);
-        ctx.fillStyle = act === 2 ? '#4fc3f7' : '#ffd700';
-        ctx.font = `bold ${Math.max(7, Math.round(8 * sc))}px sans-serif`;
-        ctx.fillText(remSecs, bx, by + br + Math.max(8, Math.round(10 * sc)));
-      }
-      ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = 'start';
-    }
+    const [bx, by] = w2c(lastBomb[BA_X], lastBomb[BA_Y]);
+    const size = Math.max(16, Math.min(26, 18 * sc));
+    const ticking = bombTicks !== null && (act === 1 || act === 2);
+    const label = ticking ? (bombTicks / 64).toFixed(1) : 'C4';
+    drawC4(ctx, bx, by, size, bombColor, act >= 1 && act <= 4, label);
   }
 
   // ── Players ─────────────────────────────────────────────────────────────────
-  const shots = round.shots || [];
-  const hoverHits = [];
-
+  const distant = [];
+  const markers = [];
+  const radius = playerRadius(sc);
   for (const ps of players) {
-    const team  = psTeam(ps);
-    const alive = psAlive(ps);
     const onLower = DEMO.has_lower && ps[PS_Z] < DEMO.lower_z_max;
-    if (DEMO.has_lower && onLower !== showLower) continue;
+    const other = DEMO.has_lower && onLower !== showLower;
 
     const [cx, cy] = w2c(ps[PS_X], ps[PS_Y]);
 
-    if (!alive) {
+    if (!psAlive(ps)) {
+      if (other) continue;
       ctx.strokeStyle = DEAD_COLOR;
       ctx.lineWidth   = lw;
       const d = r * 0.65;
@@ -807,101 +1251,20 @@ function renderScene() {
       continue;
     }
 
-    // Direction indicator
-    const yawRad = ps[PS_YAW] * Math.PI / 180;
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth   = lw;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(yawRad)*dLen, cy - Math.sin(yawRad)*dLen);
-    ctx.stroke();
-
-    // Circle: filled from the bottom up to the player's health, white while blind
-    const color = team === 'CT' ? CT_COLOR : T_COLOR;
-    const hpF   = Math.max(0, Math.min(1, ps[PS_HP] / 100));
-    const blind = blindLeft(round, ps[PS_IDX], tick);
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle   = dotEmpty(blind);
-    ctx.fill();
-    // Dark edge under the outline, so that overlapping dots of one team stay apart
-    ctx.strokeStyle = 'rgba(13,17,23,0.75)';
-    ctx.lineWidth   = lw + 2;
-    ctx.stroke();
-    if (hpF > 0) {
-      const a = Math.acos(1 - 2 * hpF);  // half-angle of the filled segment
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, Math.PI / 2 - a, Math.PI / 2 + a);
-      ctx.fillStyle = dotFill(team, blind);
-      ctx.fill();
-    }
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.strokeStyle = color;
-    ctx.lineWidth   = lw;
-    ctx.stroke();
-
-    // C4 carrier indicator
-    if (psBomb(ps)) {
-      const br2 = Math.max(4, Math.round(5 * sc));
-      ctx.beginPath();
-      ctx.arc(cx + r * 0.7, cy - r * 0.7, br2, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffd700';
-      ctx.fill();
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.font = `bold ${Math.max(6, Math.round(7 * sc))}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#000';
-      ctx.fillText('C', cx + r * 0.7, cy - r * 0.7);
-      ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = 'start';
-    }
-
-    // Shoot flash
-    const recentShot = shots.find(
-      s => s[SH_PIDX] === ps[PS_IDX] && tick - s[SH_TICK] >= 0 && tick - s[SH_TICK] < SHOOT_FLASH_TICKS
-    );
-    if (recentShot) {
-      const age = tick - recentShot[SH_TICK];
-      const alpha = 1 - age / SHOOT_FLASH_TICKS;
-      const flashR = r * (1.3 + age / SHOOT_FLASH_TICKS * 1.2);
-      ctx.beginPath();
-      ctx.arc(cx, cy, flashR, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255,255,180,${alpha.toFixed(2)})`;
-      ctx.lineWidth = Math.max(1, lw * 1.5);
-      ctx.stroke();
-    }
-
-    // Name label
-    const name = (DEMO.players[ps[PS_IDX]] || {}).name || '?';
-    const fontSize = Math.max(9, Math.round(10 * sc));
-    ctx.font = `bold ${fontSize}px sans-serif`;
-    const label = fitLabel(name, fontSize);
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#000';
-    ctx.fillText(label, cx + 1, cy - r - 3);
-    ctx.fillStyle = '#fff';
-    ctx.fillText(label, cx, cy - r - 4);
-    ctx.textAlign = 'start';
-
-    if (mousePos) {
-      const dx = mousePos.x - cx, dy = mousePos.y - cy;
-      if (dx*dx + dy*dy <= (r+5)*(r+5)) hoverHits.push({ps, cx, cy});
-    }
+    (other ? distant : markers).push({ps, x:cx, y:cy, other, round, tick, yaw:ps[PS_YAW], color:psTeam(ps) === 'CT' ? CT_COLOR : T_COLOR});
   }
 
+  drawMarkerLayers(markers, distant, radius, lw);
+
   // Tooltip
-  if (hoverHits.length > 0) {
-    const {ps, cx, cy} = hoverHits[0];
+  const hovered = mousePos && markers.concat(distant).find(({x, y}) =>
+    Math.hypot(mousePos.x - x, mousePos.y - y) <= r + 5);
+  if (hovered) {
+    const {ps, x:cx, y:cy, other} = hovered;
     const info = DEMO.players[ps[PS_IDX]];
     tooltip.textContent = `${info ? info.name : '?'} · ${ps[PS_HP]} HP · ${psTeam(ps)}`;
-    tooltip.style.display = 'block';
-    tooltip.style.left = (cx + r + 4) + 'px';
-    tooltip.style.top  = (cy - 10)    + 'px';
+    if (other) tooltip.textContent += showLower ? ' · Upper' : ' · Lower';
+    placeTooltip(cx, cy, r + 4);
   } else if (mousePos) {
     tooltip.style.display = 'none';
   }
@@ -927,9 +1290,8 @@ function renderScene() {
 
   // ── C4 timer ──────────────────────────────────────────────────────────────
   const c4El = document.getElementById('c4-timer');
-  if (lastBomb && (lastBomb[BA_ACT] === 1 || lastBomb[BA_ACT] === 2)) {
-    const remTicks = Math.max(0, lastBomb[BA_TICK] + 2560 - tick);
-    const remSecs  = remTicks / 64;
+  if (bombTicks !== null && (lastBomb[BA_ACT] === 1 || lastBomb[BA_ACT] === 2)) {
+    const remSecs = bombTicks / 64;
     let timeStr;
     if (remSecs < 10) {
       timeStr = remSecs.toFixed(1);
@@ -939,11 +1301,11 @@ function renderScene() {
     c4El.textContent = 'C4 ' + timeStr;
     c4El.style.display = '';
     if (lastBomb[BA_ACT] === 2) {
-      c4El.style.color = '#4fc3f7'; // defusing — blue
-    } else if (remTicks < 320) {
-      c4El.style.color = '#f85149'; // < 5 s — red
+      c4El.style.color = '#80acc6'; // defusing — blue
+    } else if (bombTicks < 320) {
+      c4El.style.color = '#d47c73'; // < 5 s — red
     } else {
-      c4El.style.color = '#ffd700'; // yellow
+      c4El.style.color = '#c9ab6a'; // yellow
     }
   } else {
     c4El.style.display = 'none';
@@ -953,7 +1315,9 @@ function renderScene() {
   updateHealthPanel(players, round, framePos);
   document.getElementById('tick-lbl').textContent = rtEl.textContent;
   const prog = round.frames.length > 1 ? framePos / (round.frames.length - 1) : 0;
-  document.getElementById('timeline').value = Math.round(prog * 1000);
+  const timeline = document.getElementById('timeline');
+  timeline.value = Math.round(prog * 1000);
+  timeline.style.setProperty('--progress', prog * 100 + '%');
 }
 
 // ── Stacked rounds mode ───────────────────────────────────────────────────────
@@ -974,7 +1338,7 @@ function stackBuildTrack(ri, pidx) {
   if (round.knife || round.void || round.frames.length === 0) return null;
   const base = round.fe || round.frames[0].tick;
   const endT = round.frames[round.frames.length - 1].tick - base;
-  const s = [];  // alive samples [t, x, y, z, yaw, hp]
+  const s = [];  // alive samples [t, x, y, z, yaw, hp, player state]
   let seen = 0, asT = 0, firstDead = Infinity;
   for (const f of round.frames) {
     const ps = f.p.find(p => p[PS_IDX] === pidx);
@@ -982,7 +1346,7 @@ function stackBuildTrack(ri, pidx) {
     seen++;
     if (psTeam(ps) === 'T') asT++;
     const t = f.tick - base;
-    if (psAlive(ps)) s.push([t, ps[PS_X], ps[PS_Y], ps[PS_Z], ps[PS_YAW], ps[PS_HP]]);
+    if (psAlive(ps)) s.push([t, ps[PS_X], ps[PS_Y], ps[PS_Z], ps[PS_YAW], ps[PS_HP], ps]);
     else if (t < firstDead) firstDead = t;
   }
   if (s.length === 0) return null;
@@ -1012,7 +1376,7 @@ function stackBuildTrack(ri, pidx) {
     [dx, dy] = spot || [last[1], last[2]];
     dz = last[3];
     // Closing sample, so the ghost walks up to the death spot.
-    if (last[0] < deathT) s.push([deathT, dx, dy, dz, last[4], last[5]]);
+    if (last[0] < deathT) s.push([deathT, dx, dy, dz, last[4], last[5], last[6]]);
   }
   return {
     ri, num: roundNumber(ri), side, base, endT, s, deathT, dx, dy, dz,
@@ -1082,12 +1446,13 @@ function stackBuildNades(round, pidx, base) {
               et: lasting ? g[GR_ET] - base : st + GREN_FADE_TICKS };
     }
     const st = tr[TR_ST] - base;
-    out.push({ type: tr[TR_TYPE], st, land: st + flight, pts, eff });
+    const lower = DEMO.has_lower ? eventFloors(round).get(tr) : undefined;
+    out.push({ type: tr[TR_TYPE], st, land: st + flight, pts, eff, lower, weapon: projectileWeapon(round, tr) });
   }
   return out;
 }
 
-// State of a track at clock time t as a sample [t, x, y, z, yaw, hp], or null when the
+// State of a track at clock time t as a sample [t, x, y, z, yaw, hp, player state], or null when the
 // player is dead, the round is over or the player has no samples around t (not connected).
 // Interpolates by tick: samples are not evenly spaced and a round's first sample is not at
 // its freeze end.
@@ -1105,7 +1470,7 @@ function stackSample(tr, t) {
   if (t === a[0] || b[0] - a[0] > STACK_GAP_TICKS) return a;
   const f = (t - a[0]) / (b[0] - a[0]);
   const turn = ((b[4] - a[4] + 540) % 360) - 180;  // shortest arc
-  return [t, lerp(a[1], b[1], f), lerp(a[2], b[2], f), lerp(a[3], b[3], f), a[4] + turn * f, b[5]];
+  return [t, lerp(a[1], b[1], f), lerp(a[2], b[2], f), lerp(a[3], b[3], f), a[4] + turn * f, b[5], b[6]];
 }
 
 // Inverse of currentTick(): the frame position of a tick.
@@ -1237,7 +1602,7 @@ function stackHitAt(x, y) {
   for (const h of stack.hits) {
     const d = (x - h.cx) * (x - h.cx) + (y - h.cy) * (y - h.cy);
     if (d > h.rad * h.rad) continue;
-    const score = h.dead ? d + 1e9 : d;
+    const score = d + (h.dead ? 1e9 : 0) + (h.other ? 1e6 : 0);
     if (score <= bestScore) { bestScore = score; best = h; }
   }
   return best;
@@ -1260,8 +1625,7 @@ function buildStackPanel() {
   }
   const list = document.getElementById('stack-list');
   const color = stack.side === 'CT' ? CT_COLOR : T_COLOR;
-  // The swatch repeats the ghost on the map (side colour, round number, result outline),
-  // so the list is also the legend.
+  // The swatch shows the side and round number, plus the result outline.
   list.innerHTML = stack.tracks.map(tr => {
     const res = tr.won === null ? '' : tr.won ? 'won' : 'lost';
     return `<div class="stk-row${stack.off.has(tr.ri) ? ' off' : ''}" data-ri="${tr.ri}">` +
@@ -1296,14 +1660,12 @@ const STACK_FX_RGB = {
 
 function renderStack() {
   if (!radarReady) return;
-  const sz = canvas.width;
-  ctx.clearRect(0, 0, sz, sz);
-  const img = (showLower && radarLowerReady) ? radarLowerImg : radarImg;
-  ctx.drawImage(img, sz / 2 * (1 - zoom) + panX, sz / 2 * (1 - zoom) + panY, sz * zoom, sz * zoom);
+  drawRadar();
 
   const t     = stackT();
-  const sc    = sz / RADAR_SIZE;
-  const r     = Math.max(9, Math.round(11 * sc));  // larger than a player dot: it holds the round number
+  const sc    = radarSize / RADAR_SIZE;
+  const r     = Math.max(9, Math.round(11 * sc));  // effect and death-mark scale
+  const radius = playerRadius(sc);
   const lw    = Math.max(1.5, sc * 1.5);
   const color = stack.side === 'CT' ? CT_COLOR : T_COLOR;
   const shown = stackShown();
@@ -1317,6 +1679,7 @@ function renderStack() {
   // ── Effects of the player's utility ─────────────────────────────────────────
   // Fainter fill than in the single-round view, so repeated spots add up.
   for (const tr of running) for (const n of tr.nades) {
+    if (!onRadarFloor(n.lower)) continue;
     const e = n.eff;
     if (!e || t < e.st || t > e.et) continue;
     const [gx, gy] = w2c(e.x, e.y);
@@ -1329,6 +1692,7 @@ function renderStack() {
       ctx.strokeStyle = `rgba(${line},0.6)`;
       ctx.lineWidth = lw;
       ctx.stroke();
+      if (e.kind === 'molotov') drawFlame(gx, gy, sc);
     } else {
       const f = (t - e.st) / GREN_FADE_TICKS, alpha = 1 - f;
       const maxR = r * 4 * (f * 0.75 + 0.15);
@@ -1351,6 +1715,7 @@ function renderStack() {
 
   // ── Throw arcs: grow during the flight, fade after it ───────────────────────
   for (const tr of running) for (const n of tr.nades) {
+    if (!onRadarFloor(n.lower)) continue;
     const age = t - n.land;
     if (t < n.st || age >= TRAIL_FADE_TICKS) continue;
     const flown = Math.min(t, n.land) - n.st;
@@ -1370,11 +1735,7 @@ function renderStack() {
     }
     ctx.lineTo(hx, hy);
     ctx.stroke();
-    if (age < 0) {
-      ctx.beginPath();
-      ctx.arc(hx, hy, Math.max(3, 3.5 * sc), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    if (age < 0) drawProjectile(n.weapon, hx, hy, sc);
   }
 
   // ── Death marks: stay until the end of the clock ────────────────────────────
@@ -1382,14 +1743,15 @@ function renderStack() {
     if (t < tr.deathT) continue;
     const [cx, cy] = w2c(tr.dx, tr.dy);
     const d = r * 0.5;
-    ctx.globalAlpha = otherLevel(tr.dz) ? 0.2 : 0.5;
+    const other = otherLevel(tr.dz);
+    ctx.globalAlpha = .5 * (other ? .25 : 1);
     ctx.strokeStyle = color;
     ctx.lineWidth = lw;
     ctx.beginPath();
     ctx.moveTo(cx-d, cy-d); ctx.lineTo(cx+d, cy+d);
     ctx.moveTo(cx+d, cy-d); ctx.lineTo(cx-d, cy+d);
     ctx.stroke();
-    stack.hits.push({ tr, cx, cy, rad: r, dead: true });
+    stack.hits.push({ tr, cx, cy, rad: r, dead: true, other });
   }
 
   // ── Ghosts: one per round in which the player is alive at this time ─────────
@@ -1414,7 +1776,7 @@ function renderStack() {
       if (prev && cur[0] - prev[0] <= STACK_GAP_TICKS) {
         const [x0, y0] = w2c(prev[1], prev[2]);
         const [x1, y1] = w2c(cur[1], cur[2]);
-        ctx.globalAlpha = (other ? 0.25 : 0.6) * (1 - (t - cur[0]) / STACK_TAIL_TICKS);
+        ctx.globalAlpha = 0.6 * (other ? .25 : 1) * (1 - (t - cur[0]) / STACK_TAIL_TICKS);
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         ctx.lineTo(x1, y1);
@@ -1426,63 +1788,34 @@ function renderStack() {
   }
   ctx.lineCap = 'butt';
 
-  // Dots. The outline carries the round result: solid bright = won, dashed = lost.
-  // On a multi-level map a ghost on the level not shown is drawn hollow, never hidden.
-  const dLen = r + Math.round(8 * sc);
-  ctx.font = `bold ${Math.round(r * 1.1)}px sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (const { tr, p, cx, cy, other } of ghosts) {
-    ctx.globalAlpha = other ? 0.6 : 1;
-    const yawRad = p[4] * Math.PI / 180;
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = lw;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(yawRad) * dLen, cy - Math.sin(yawRad) * dLen);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fillStyle = other ? 'rgba(13,17,23,0.6)' : color;
-    ctx.fill();
-    // Only the fill and the facing line are dimmed on a hollow dot: the result outline and
-    // the round number have to stay readable.
-    ctx.globalAlpha = 1;
-    if (tr.won === false) {
-      ctx.strokeStyle = '#0d1117';
-      ctx.lineWidth = Math.max(2, lw * 1.4);
-      ctx.stroke();
-      ctx.setLineDash([r * 0.5, r * 0.55]);
-      ctx.strokeStyle = 'rgba(230,237,243,0.85)';
-      ctx.stroke();
-      ctx.setLineDash([]);
-    } else {
-      ctx.strokeStyle = tr.won ? '#fff' : 'rgba(255,255,255,0.4)';
-      ctx.lineWidth = tr.won ? Math.max(2, lw * 1.4) : Math.max(1, sc);
-      ctx.stroke();
-    }
-    ctx.fillStyle = other ? '#e6edf3' : '#0d1117';
-    ctx.fillText(tr.num, cx, cy + 0.5);
-    stack.hits.push({ tr, p, cx, cy, rad: r + 5 });
-  }
   ctx.restore();
+
+  // Keep the interpolated track position and yaw, with equipment and health
+  // from the same sample as the round list. The label identifies the round.
+  const markers = [], distant = [];
+  for (const { tr, p, cx, cy, other } of ghosts) {
+    (other ? distant : markers).push({
+      ps: p[6], x: cx, y: cy, yaw: p[4], color, roundNumber: String(tr.num),
+      round: DEMO.rounds[tr.ri], tick: tr.base + t,
+    });
+    stack.hits.push({ tr, p, cx, cy, other, rad: radius + 5 });
+  }
+  drawMarkerLayers(markers, distant, radius, lw);
 
   // ── Hover ───────────────────────────────────────────────────────────────────
   const hit = mousePos && !drawMode ? stackHitAt(mousePos.x, mousePos.y) : null;
   canvas.classList.toggle('ghost-hover', !!hit);
   if (hit) {
     ctx.beginPath();
-    ctx.arc(hit.cx, hit.cy, r + 4, 0, Math.PI * 2);
+    ctx.arc(hit.cx, hit.cy, (hit.dead ? r : radius) + 4, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(255,255,255,0.9)';
     ctx.lineWidth = Math.max(1, sc);
     ctx.stroke();
     const res = hit.tr.won === null ? '' : hit.tr.won ? ' · won' : ' · lost';
     tooltip.textContent = 'Round ' + hit.tr.num + res + ' · ' +
       (hit.dead ? 'died ' + stackClock(hit.tr.deathT) : hit.p[5] + ' HP');
-    tooltip.style.display = 'block';
-    tooltip.style.left = (canvas.offsetLeft + hit.cx + r + 8) + 'px';
-    tooltip.style.top  = (canvas.offsetTop  + hit.cy - 10)    + 'px';
+    if (hit.other) tooltip.textContent += showLower ? ' · Upper' : ' · Lower';
+    placeTooltip(hit.cx, hit.cy, (hit.dead ? r : radius) + 8);
   } else if (mousePos) {
     tooltip.style.display = 'none';
   }
@@ -1594,6 +1927,7 @@ function utilWindowText() {
 function utilThrows() {
   const out = [];
   for (const tr of stackShown()) for (const n of tr.nades) {
+    if (!onRadarFloor(n.lower)) continue;
     if (util.offKinds.has(NADE_TR_CAT[n.type]) || !utilInWindow(n.st)) continue;
     out.push({ tr, n });
   }
@@ -1692,12 +2026,9 @@ function utilIsolate(g) {
 
 function renderUtil() {
   if (!radarReady) return;
-  const sz = canvas.width;
-  ctx.clearRect(0, 0, sz, sz);
-  const img = (showLower && radarLowerReady) ? radarLowerImg : radarImg;
-  ctx.drawImage(img, sz / 2 * (1 - zoom) + panX, sz / 2 * (1 - zoom) + panY, sz * zoom, sz * zoom);
+  drawRadar();
 
-  const sc = sz / RADAR_SIZE;
+  const sc = radarSize / RADAR_SIZE;
   const lw = Math.max(1.5, sc * 1.5);
   const throws = utilThrows();
   stack.hits = throws.map(({ tr, n }) => {
@@ -1708,8 +2039,6 @@ function renderUtil() {
       // Smokes and fires at their real size, flash and HE as a ring that only marks the spot.
       rad: lasting ? worldRToPx(n.eff.kind === 'smoke' ? SMOKE_WORLD_R : MOLOTOV_WORLD_R)
                    : Math.max(5, 6 * sc),
-      // Detonations have no height: the level is the one the player threw from.
-      other: DEMO.has_lower && (stackZAt(tr, n.st) < DEMO.lower_z_max) !== showLower,
     };
   });
   stack.groups = utilGroups(stack.hits);
@@ -1731,6 +2060,7 @@ function renderUtil() {
     ctx.strokeStyle = `rgb(${edge})`;
     ctx.fill();
     ctx.stroke();
+    if (type === GT_MOLOTOV) drawFlame(x, y, sc);
   };
   const draw = h => {
     const { n, line } = h;
@@ -1794,9 +2124,7 @@ function renderUtil() {
       tooltip.textContent = 'Round ' + hit.tr.num + ' · ' +
         UTIL_KINDS.find(k => k[0] === kind)[1] + ' · ' + stackClock(Math.max(0, hit.n.st));
     }
-    tooltip.style.display = 'block';
-    tooltip.style.left = (canvas.offsetLeft + mousePos.x + 14) + 'px';
-    tooltip.style.top  = (canvas.offsetTop  + mousePos.y - 10) + 'px';
+    placeTooltip(mousePos.x, mousePos.y, 14);
   } else if (mousePos) {
     tooltip.style.display = 'none';
   }
@@ -1823,12 +2151,9 @@ function toggleDuel(k) {
 
 function renderDuel() {
   if (!radarReady) return;
-  const sz = canvas.width;
-  ctx.clearRect(0, 0, sz, sz);
-  const img = (showLower && radarLowerReady) ? radarLowerImg : radarImg;
-  ctx.drawImage(img, sz / 2 * (1 - zoom) + panX, sz / 2 * (1 - zoom) + panY, sz * zoom, sz * zoom);
+  drawRadar();
 
-  const sc = sz / RADAR_SIZE;
+  const sc = radarSize / RADAR_SIZE;
   const lw = Math.max(1.5, sc * 1.5);
   const rad = Math.max(4, 5 * sc);
   stack.hits = [];
@@ -1873,9 +2198,7 @@ function renderDuel() {
     const { n, tr } = hit, name = (DEMO.players[n.opp] || {}).name || '?';
     tooltip.textContent = 'Round ' + tr.num + ' · ' + (n.kill ? 'killed ' : 'killed by ') + name + ' · ' +
       n.wep + (n.hs ? ' (headshot)' : '') + ' · ' + stackClock(n.st) + (n.opening ? ' · opening' : '');
-    tooltip.style.display = 'block';
-    tooltip.style.left = (canvas.offsetLeft + mousePos.x + 14) + 'px';
-    tooltip.style.top  = (canvas.offsetTop  + mousePos.y - 10) + 'px';
+    placeTooltip(mousePos.x, mousePos.y, 14);
   } else if (mousePos) {
     tooltip.style.display = 'none';
   }
@@ -1902,14 +2225,6 @@ function render() {
 }
 
 // ── Drawing overlay ───────────────────────────────────────────────────────────
-function n2c(nx, ny) {
-  const W = canvas.width;
-  return [(nx * W - W / 2) * zoom + W / 2 + panX, (ny * W - W / 2) * zoom + W / 2 + panY];
-}
-function c2n(cx, cy) {
-  const W = canvas.width;
-  return [((cx - W / 2 - panX) / zoom + W / 2) / W, ((cy - W / 2 - panY) / zoom + W / 2) / W];
-}
 function drawStrokes() {
   if (!radarReady) return;
   const all = curStroke ? strokes.concat([curStroke]) : strokes;
@@ -1919,7 +2234,7 @@ function drawStrokes() {
   for (const st of all) {
     if (st.pts.length === 0) continue;
     ctx.strokeStyle = st.color;
-    ctx.lineWidth = Math.max(2, 3 * zoom * canvas.width / 1024);
+    ctx.lineWidth = Math.max(2, 3 * zoom * radarSize / RADAR_SIZE);
     ctx.beginPath();
     const [x0, y0] = n2c(st.pts[0][0], st.pts[0][1]);
     ctx.moveTo(x0, y0);
@@ -1951,22 +2266,15 @@ function clearDrawing() {
 }
 function canvasPos(e) {
   const rect = canvas.getBoundingClientRect();
-  return [(e.clientX - rect.left) * (canvas.width / rect.width),
-          (e.clientY - rect.top)  * (canvas.height / rect.height)];
+  return [(e.clientX - rect.left) * (viewWidth / rect.width),
+          (e.clientY - rect.top)  * (viewHeight / rect.height)];
 }
 
 // ── Kill feed ─────────────────────────────────────────────────────────────────
-let lastFeedSig = '';
-
-const BOMB_ACT_LABEL = ['Planting…','B Planted','Defusing…','B Defused','B Exploded','B Dropped','B Picked up'];
+let visibleKills = [];
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 const ICO_HS = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAdCAYAAAC9pNwMAAAD9klEQVR42sVWPU8qWxRdB9HBQUCTUYMB1FwTKfyMURviRyLGxkLsLGys7Cz9JVZiIsECExO1szNqjMZCIyZoME4MGBAccBD8YAbPLXxw5QJ+zL3vvVXOnH3WWfvss/YmDMPQ+fl5gv8Yqv+DFADUJU+kUoFlWcowDABAkiQ8Pj4SWZb/PWKDwUAHBwfR2toKrVYLAHh+fsbNzQ09OjrC+fk5+avEDMNgZGSEdnR0IKs0C41Ggx8/fqC5uRmCINDd3V14vV5CKVV2x+9TOzExQXt7e6FWq5FOpxEMBiHLMt6nV6VSoba2Fg6HA/39/ZSQr4mvrq6m5eXlhcR9fX3UarUCAOLxOBYXF7G8vAyn04mzs7Oim42NjaGtre1TyVqtls7NzYHjOGqz2WiOWKPRYGBgAJRSbG5uYmVlBZFIBJIkIRQKYW9vD8FgsOimdrsd75UUQyaTISsrK7DZbCgrK/t1xwaDgbIsi/v7e0QiEcTj8bzAu7s7eDwezM7OgmXZvH96vR7T09M0kUhApVIVkMZiMfh8PvA8P8MwjDMUCoHjOKoGkNtMFEVUVFQUPXVdXV0BaRZms/lDxW1tbXA6nU5KKWZnZyFJ0ptinU4HAGhsbITdbofb7UYqlcorqPr6eqTT6ZIH43ke+/v7uVQCACEEoigiGo0SSZLAsixdWFhAKpUi6n/uILfYaDRieHgYBwcHSCQS0Gq1aG1txfDwMARBQDQaRU1NDUwmUwG53+8vWuIsy2J0dJSKogiHwwGXy/WmWBTFvIVdXV3o7u5GIBDIpfjk5ATr6+u5NePj4+jp6QEAeL1eXF1dlUz1y8sLTCYTjo+PcX19DULIG3Eymcx3FfWbrzQ1NeUZyPv/2fcbDAaxtraGmpqaj6oaS0tLJJPJ4PX19VdVJ5NJcnd3RzmOKxlstVoxMzODcDgMjuPQ3NycNQa0t7eXfG5ZSJJU6FyyLOPy8vJT9zGbzejt7c2RAkBVVRUmJyfR2dmpzDIvLi7yiuy7MBgMyogFQcCftLyHhwdlxK+vr1DaaQDA5/Mpa4s6nS5XzZ8Vyfb2Nvx+PzKZDCorKzE0NARBEIgiYr1en+c6pUApRTQaRTQaBaUUer0eh4eHSKfTyhRbLBZ8pbdWVFRgamoKl5eXiMViMBqNcLvd355IcsQNDQ3fCmxpackZyMvLi/IJZGtr69uV+fT0hL29vT8bfcLhMFldXS1wmI/g8XgUD355nTsQCBCXy4VEIvGl4Fgspnyg//1DIBAgCwsLxOfzfepk2dH3rxBnZ2iPx0M2NjaKBsmyjJ2dHdze3iqerz90jNPTU8LzPLVYLDCbzSgrK8Pt7S14nv+2YfyOnzPKq2lAXli9AAAAAElFTkSuQmCC">';
-const ICO_NS = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAZCAYAAAArK+5dAAAEW0lEQVR42rWW30sUbRTHP8/MuOMu/tg1Eym9ELarEIVAbdbWySzJq6wrSSrEP6D/oN4/wQuRfhEbLUHddBcUwkoI2g+KFKIQ01xCxlZ3ZdXd2Z2Z90J2cl5XfS/e91zNPPM85/uc7znfc0b09PQ4uq4L/ieT9jr3+/3IsvyfAiilh4qKCkZHR50PHz4wOzsrbNsGQJZl/H6/09zcTFNTEz6fD9M0WVlZIZlMsrOzIyzLOhxAVVVu377t+P1++vv7UVXVSSQS4tSpU87Vq1cB+PjxI9+/f2dzc5OamhrC4TCDg4NYluU8e/aMlZUVcSBAZWWlo6qqu3ju3Dksy3KWlpa4d+8em5ub2LaNLMsMDw8Ti8VYXl4mkUhQXV3N4OAg+XzeefHihSgUCt4cAGQyGTE+Ps7Ozo5Li67rhMNh0uk0JbqEEPj9fvewZVmk02lisRiLi4uMjIw4gUBgPwBAKpUSsViMra0tFyQSiRCNRhHi8CKzbZuZmRk+ffrEtWvXnLIAAMFgkOfPn5PNZnf5UxR0XUfTNCRJOrJi3r17RzqdJhKJOPsAJEliYGCAVCpFPB53I5EkiYsXL9LR0XFkJACJRIKuri73QrKu6wC0t7c7mUyGb9++kc1mWVhYoK2tzdVFOBwml8vx/v17stksjuOUBTBNk9raWlRVvWsYxl9SKXmRSIQvX764Gw3DYGJiwnO4r6+PlpYWN+kH2efPn9E07Q9FsiwTDAbJ5XKejRsbG4yNjVEsFl26dF2nFPVBls1maWhoQFGUXR3IsowQAlVV6evr89zQNE3u37/PrVu3CAQCyLJMd3c3ANPT01y+fNnjXAjB27dvEUIgSdIuQInPYrHIwsJC2Rs9efKE4eFhqqqqUBSlJEa+fv3KXpGW9FHyq5QWisUitm0zPz9fNuzt7W3i8TjXr1+nqqoKWZbp7e3lzZs3zMzMeKKuqamhUChg2/ZuDizL4tevXwSDwUO5XV1dJR6Ps7297dJx6dIlOjs7PTqpr6/nx48fWJb1RweTk5Nu5g+yiooKOjs7efz4sZt4gP7+fs6ePYsQAiEEmqYxNTXlFVoymRQnT56koaHh0JZw4sQJ1tbWGB8f93y7cOEC3d3dhEIhjh8/zurqqtjXKl6+fMmVK1dQFOVQkL0lbJqmW8I9PT20t7fz4MGD8r1ocXFR/Pz5k4GBgX81rTY2Nnj48KHbVhRFQdM0zpw5Ux4A4PXr16JQKDA0NERtbe3+AfKP6AzD4OnTp54GGY1GiUajjiRJ+wFs2+bVq1diaWmJGzdu0NXVRSgUQpIkbNtmbm7OpSQUCqFpGq2trR6QkhgrKysRd+7cOZACn8/H+fPnndOnT5PP5zEMg0wmQ11dHceOHcPn8zE/P8/U1JQwTZPGxkbn5s2bADx69Ijfv3+LQwE8g0OSqK+vd1RVJZfLkUqlRLmmV1dX5wQCAZLJpPD8VRxltm1jGMaRA2F9fV2sr6+7738DDCzZfeVYe1QAAAAASUVORK5CYII=">';
-const ICO_TSMOKE = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAaCAYAAADSbo4CAAAEH0lEQVR42s1WW0/qShhdM225lSYVNRYhGgW8R/+C/hN/qYkvvigvGGNCAmJCNggKlgrSy8y3n2gEyvZyTvY5X0JC0nZmzfrWWvOxzc1NOj8/Z/iPi/8fQACA+pOPNE2DqqqQUsL3fUgp/y4QVVVhWRZZloVYLAYpJfr9PhqNBnNd9+8A4ZyjUChQPp8HABARAMAwDCwvL1OlUsHb29uP28y/+qJlWZTL5SClhBACUsqwNYlEAltbW1BVFZqmQdO0heukUikcHh6SoihQFOV7jCiKglwuB845giCYex4EAUzTxN7eHum6DsYYHMfB4+PjHEsHBwdULBah6zpJKXFzc8M+BaIoCmKxGBRFoUQiESlKzjmSySRSqRQsy5ptJRqNBk3AdzodVKtV9Pt9lEolXF1dfc5IOp2mUqkEwzDgeR4YY6EuZgW8traG9fX1KaondXx8HP53XRflchmXl5fQNA0nJycQQlC5XGaRQJLJJI6Pj5FMJkFEoVWjgBARhBDwPA+qOr8cYwxBEEBKCdu2Yds2iAixWGxK9OoiYeq6Dt/3P9VPEARotVrodDpgjEVmTr1eR7vdhuu6ICJkMhlsb2/j4uICjuMwIop2TdTJPvaecx6elogQBAHG4zHe39/nfsPhMHzP8zxsbGzg7OwMjUYDp6enIfjIHQeDAYQQc7rgnMNxHLRaLYxGI8TjcRSLRSiKEskGAEgpsbKygtXVVTiOg2azievrazSbTVav12myPo+wKeXz+TmHcM5h2zYqlQqen5+haRp83w8Bf1ZEhHQ6jUKhgHa7zYIgwGAwYHMaSSaT2N/fJ9M0wRiDECJkY9KKWq0G0zSxu7sbto+IIkW8qBKJBPb29uj29pYJIaaTdRLfpmmGyTnRgKqqICIMBgOMRqMwQSfJ+h0QACCEgGmaSKVSNHfXGIZBmUxmrh2e56FWq+H19RVCCKiqCkVRvr35rJ0556F9p4AsLS2Fp/yoiYeHB7y8vGBnZydk5St6+AqY2UOrE6/Pluu6sG0bhUIB6+vrEEIgm81OaeenIFzXxXg8ZnNAxuPxwg8Nwwhv239lJOQczWZzbk8OAL1eD77vT9GuaRqOjo6g6/o/YmA2HtrtNh4eHtjsmhwARqMRa7fboU0npet6aFHO+RTQieg+Ju0iBqSUGA6HqNVqqFarbOGERkRoNBosHo9TNpsFEYWt0DQNnudhPB6HwCaJOxwO0e12kc1mEY/H5+4mTdMwGo1wf38P27bZn+weBprv+7i7u2PdbpeWl5cxmT8cx0Gn04HnecwwDEokEqGYB4MBc10Xv379IsuyYJpmaEvP89Dr9dBqtdifNBg5jxARnp6eWLfbDen+6BLXdSNpHQ6HrF6vT+WMlBJBEHxZX+qii+q7LiEi+L7/pdEhqn4DvxJi69xtW1kAAAAASUVORK5CYII=">';
-const ICO_BLIND = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAaCAYAAABGiCfwAAAEHUlEQVR42r2WX0sUYRSHn9cZJ3fXTPePTTrLrglSqygECipY3kSE1k26+mlcv0oXpogIi8Si5Y03miKK2mYWSqPYErmwNYzuuL5dObStgYF2Ls8M5+Fwfr/zHjEyMsL/ijL+YxTBFEWhq6tLejye64UpisKTJ0/k48ePicfj1wJ0YZ2dnbK9vR2AaDRKPB6XXq/3emBra2uYpul+iEajDA4OXmmHLuznz59ifHyc/f39IuB5h0IINE3j5s2b0u/3y6qqKnnjxg2EEJeGiT+l7/P55NDQEOFw2M3t7e0xPT3Ns2fPqKuro7y8nNPTU46Pj8nlcuzu7pJOp8lkMkJKeXnYOXB4eBjDMIqAqVSKgYEBAoGAmz8vXigU2Nvb4+3btxweHl7YrvLo0aOSpGEYic3NTXRd59atWwBUV1cTCARIJpNUV1ejKAoVFRUUCgVWVlbI5/M0NDTQ1taGoiiJ/f390bOzs7/DhBB0d3fL/v5+bt++zeTkJOFw2AXW1NQQDAaZnJxkaWmJbDZLQ0MDoVCIsbExdnd3CYfDxGIxAoFA4tOnT6OFQqEUJoTg4cOHsre3lx8/fvD69Wu+f//O9vY2kUiEqqoqt0PDMHj//j2maWLbNi0tLQghePfuHRsbGwSDQWKxGH6/P/Hx40e3Q1eNDx48kD09PRwdHfHy5UtM00RKSXd3NzMzMxepFI/Hw+bmJrlcjmg0ihAC27aZmpoinU7T3NxMT0+PPFdsGUBFRQW9vb0IIUilUmSzWbfw3bt36evr4y+2oKysjKOjI7xeL6qqAuA4DnNzc+TzeTo6OgiFQtKFHR8fMz8/z9nZGU+fPqW2ttYtalkWoVAITdN49epVifHj8Tizs7McHBxwenoKgMfjob+/H03TWFxc5Nu3b6JoZl+/fh11HCdx//59mpubyWQyZLNZNE0jFoshpeTDhw+k02mi0WjRDP1+P8lkkpOTE2pqaojH40QiEVZXV3nz5o04n1mRGk3THLUsK9HU1ERrayuVlZVsbGxQX1/PvXv38Pl8ZDIZ1tfXS1RaV1fH9vY2L168IBwOs7y8TCqVEr+r8UJTG4Yh+/r60HUdy7IwTZPGxkbKy8s5OTnh8PCQmZkZnj9/XrJpUqkUwWCQra2tkm1yoalzudzo+vr6qGVZCV3XMQwDRVEAUFXVlX8ymSwxfjAYZGFhQTiOc7l19XtomkYkEpFNTU3ouo7X60XTNBzH4cuXL8zNzXHRapuYmBC2bf8brOhnIVBVFVVVKRQKOI6DlPKvy/tP4D/dIFJKHMfBtm3y+by7hC3LEmNjY+ICW0ifzyev/OCxbZvx8fEiH9bX16Pr+vVcV793mM/nSSaTfP782X1u1Ks+amzbZmJigjt37rCzs1P0rl057PzE2NnZKcn/Avj55adFDyL2AAAAAElFTkSuQmCC">';
-const ICO_WB = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAbCAYAAABm409WAAABzklEQVR42u2VTYriUBDH/88kRNBgEBIwSsAobtRVwIV6ghH0CF7BQ7nxAo2CgqDgBfwIJAshElwKSZAQ9M1mRno6GZoWA73oWhW1qN979a8Pksvl6Gg0IkjIUp8lZ1kWiqLQer1OnwGwHwMMw0CSJKqqKjRNQ7FYhCAIsG0bu93uOQDHcWg0GrRaraJQKCCfz7+sRCwAiKJIB4NBMhoAAKUUiYkcF9xsNlgul7jf768p0XszDAOz2QwAIAgCdF3/UsJ2u00ty8L1eoXruiQCeN8p+/0+AuB5Hoqi0Liyns9n4jgOut0uptMpif3B5XJ5+L7vR5LIskyHw2Hs6z3Po5PJBNvtFp1Ohx4Ohyggk8k8/HQ6jbgHLBaLf/RhGAapVArH4xGO4/zSdf1tvV6TMAyjgFqtBsMwAACVSiUCcF2XrFar/2rQ6/WobdoolUrUNM2oBs1mE6fTCUEQoNVqfblr5vM5CcPw8cMIgOM49Pv9p9syCILP5yDxQfsB/AC+ISDJg8P+WWBkPB5TTdOgqiokSQLP868D3G43WJZFLMv6u1Gpoigol8tQVRWyLIMQ8jzgo/m+T0zThGmaAIBsNktFUXwdIOaQEM/zngL8BmpFr6RkCNTeAAAAAElFTkSuQmCC">';
-const ICO_FLASH = '<img class="kf-mico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAZCAYAAADJ9/UkAAADoUlEQVR42sWWzUsyXRjGrzMz4vjBYGVY0RBkH2LQomhRaRi0iCA0Ktv0v/TfBAmSUm1qERER7ly4sA8tIZG0yQKNCWfmvIsHJ/UZ06f3fXkuEOScc/M7932u+8whe3t76CRCCACAUmo43kmtcXUxfxJMCGn6ta5xOBy0p6eHtoP9CN6t5ubmsLu7C7fb3dUG/hXcZrPRqakpKggCFQSBulwu9Pb2YnNzE2NjYx3p3E/BdrudhsNhiKIIWZZBKYXFYgEAWK1WbG9vIxKJ0Gw2S9p55keZU0oxPz8PURQBADzP6+C6zGYzvF5vE7DVL1y3Tm8Uz/NwOp3fxtVqNTw9PRnG1zfE/Qm0HhgIBOjExMS38M/PT+Tz+f/OcJRSDA4OdgQDQLVahSRJ5Lue57rpbQAwmUzw+Xx0dnYWNputLbRUKsHhcOD5+Rmqqn57EXHdXjCjo6N0YWEBHGcccn9/D0mScH19ja2tLTw+Pna8ATvCzWYz3G43DQQChuD393ekUilcXl6iVqtheHgYHMchl8vplXO5XJRlWZTLZVSrVdIVnGVZLC4u0qWlJcN5WZYRi8Xw8PAAABgZGYHf70c8Hsfr6yupw3d2dmCz2XBycoJkMtmd4ZxOJ52ZmTGcU1UVt7e3yOVyIIRAEASsrq7i9PQUhUKBNB4Zy7IwmUzQNK3JR4aZ8zyP5eVl6vV6Ybfbf5uXJAlnZ2e4u7sDpRQDAwMIBoOIx+MoFouk8awb3V3/b9jnFosFbrebTk9PY3x8vK1hLi4ucHNzAwBwuVxYWVnBwcEB3t7eCMuy6O/vpyaT6VdpGQYM86vAfX19EEWR1jegwwVBoOFwGENDQ/piIyUSCaTTaVBKYbVaEQqFEIlEUC6XCSEEPM/TUCjUdAPWjer3++Hz+QAAiqJ8wTVNQ6VSaZvtx8cHotEoSqUSFEWBKIpYW1tDLBbTzaWXk+MMO4Nl2S+zMcwXvFKpkFgshmAwSCcnJ3/LPplMolgsYn19HSzLQlEUHB4eolQqEUKIDpZlmRwdHVGz2ayPbWxswGq14urqCtlsFgzDQNO05jOXZRnxeJyEQiHq8Xj08WKxiPPzc1Kr1bC/vw+Px0MlScLLywtpNZWqqsjlcqQxQ1VVKQAUCgVkMpn2fS7LMo6PjwFAN10ikYCiKPqadDqt93CnF0vjJ7S1mobOqlQqJBqNkkwmg3w+j1QqRYwg3b7VNE0zvOdJN6/X/0sM/qL+KvwfLzCbyE4mhL8AAAAASUVORK5CYII=">';
 
 const WEP_SVGS = {
   rifle:   '<svg viewBox="0 0 20 10" fill="currentColor"><rect x="0" y="4" width="13" height="2.5" rx=".5"/><rect x="13" y="3.5" width="7" height="2" rx=".5"/><rect x="8" y="1.5" width="4" height="2.5" rx=".5"/><rect x="4" y="6.5" width="4" height="3" rx=".5" opacity=".8"/></svg>',
@@ -2080,93 +2388,37 @@ function wepIcon(w, atkTeam) {
   const svg = cat ? WEP_SVGS[cat] : null;
   return svg ? `<span class="kf-wico">${svg}</span>` : `<span class="kf-weapon">${esc(w)}</span>`;
 }
-function ico(svg, cls) { return `<span class="kf-ico ${cls}">${svg}</span>`; }
-const NADE_WEP_NAMES = ['Smoke Grenade','Flashbang','HE Grenade','Molotov Cocktail','Smoke Grenade','Smoke Grenade'];
-function nadeIcon(type, color) {
-  const w = NADE_WEP_NAMES[type];
-  if (w && WEP_SVG_ICONS[w]) return `<span class="kf-wico" style="color:${color}">${WEP_SVG_ICONS[w]}</span>`;
-  if (w && WEP_IMGS[w]) return `<img class="kf-wimg" src="${WEP_IMGS[w]}">`;
-  const svg = WEP_SVGS[NADE_TR_CAT[type]];
-  return svg ? `<span class="kf-wico" style="color:${color}">${svg}</span>` : '';
-}
-
-
-function buildFeedEl(entry, round) {
+function buildFeedEl(k, round) {
+  const atkTeam = getPlayerTeam(round, k[K_TICK], k[K_ATK]);
+  const vicTeam = getPlayerTeam(round, k[K_TICK], k[K_VIC]);
+  const name = (idx, team) => {
+    const color = team === 'CT' ? CT_COLOR : T_COLOR;
+    return `<span class="kf-name" style="color:${color}">${esc(DEMO.players[idx]?.name || '?')}</span>`;
+  };
   const el = document.createElement('div');
-  el.dataset.kt = entry.t;
-  if (entry.type === 'bomb') {
-    const ba = entry.data;
-    el.className = 'kf-entry kf-bomb';
-    el.innerHTML =
-      `<div class="kf-row1">` +
-      wepIcon('C4', 'T') +
-      `<span class="kf-name-atk">${esc(BOMB_ACT_LABEL[ba[BA_ACT]] || 'Bomb event')}</span>` +
-      (ba[BA_SITE] ? `<span class="kf-weapon">· ${esc(ba[BA_SITE])}</span>` : '') +
-      `<span class="kf-time">${roundTimeFmt(round, ba[BA_TICK])}</span>` +
-      `</div>`;
-  } else if (entry.type === 'nade') {
-    const tr = entry.data;
-    const label = GREN_FEED_LABELS[tr[TR_TYPE]] || 'Nade';
-    const nadeColor = NADE_FEED_COLORS[tr[TR_TYPE]] || '#aaa';
-    const throwerName = tr[TR_THROWER] >= 0 ? (DEMO.players[tr[TR_THROWER]] || {}).name : null;
-    const throwerTeam = tr[TR_THROWER] >= 0 ? getPlayerTeam(round, tr[TR_ST], tr[TR_THROWER]) : null;
-    const throwerColor = throwerTeam === 'CT' ? CT_COLOR : T_COLOR;
-    el.className = 'kf-entry';
-    el.style.borderLeftColor = nadeColor;
-    el.innerHTML =
-      `<div class="kf-row1">` +
-      (throwerName ? `<span class="kf-name-atk" style="color:${throwerColor}">${esc(throwerName)}</span>` : '') +
-      nadeIcon(tr[TR_TYPE], nadeColor) +
-      `<span class="kf-time">${roundTimeFmt(round, tr[TR_ST])}</span>` +
-      `</div>`;
-  } else { // kill
-    const k = entry.data;
-    const atkName = (DEMO.players[k[K_ATK]] || {}).name || '?';
-    const vicName = (DEMO.players[k[K_VIC]] || {}).name || '?';
-    const atkTeam = getPlayerTeam(round, k[K_TICK], k[K_ATK]);
-    const vicTeam = getPlayerTeam(round, k[K_TICK], k[K_VIC]);
-    const atkColor = atkTeam === 'CT' ? CT_COLOR : T_COLOR;
-    const vicColor = vicTeam === 'CT' ? CT_COLOR : T_COLOR;
-    el.className = 'kf-entry kf-' + atkTeam.toLowerCase();
-    el.innerHTML =
-      `<div class="kf-row1">` +
-      (k[K_BLIND]  ? ico(ICO_BLIND,  'ico-bl') : '') +
-      `<span class="kf-name-atk" style="color:${atkColor}">${esc(atkName)}</span>` +
-      wepIcon(k[K_WEP], atkTeam) +
-      (k[K_ASST] >= 0 ? `<span class="kf-asst-sep">+</span>` + (k[K_FASST] ? ico(ICO_FLASH, 'ico-fa') : '') : '') +
-      (k[K_HS]     ? ico(ICO_HS,     'ico-hs') : '') +
-      (k[K_NS]     ? ico(ICO_NS,     'ico-ns') : '') +
-      (k[K_WB]     ? ico(ICO_WB,     'ico-wb') : '') +
-      (k[K_TSMOKE] ? ico(ICO_TSMOKE, 'ico-sm') : '') +
-      `<span class="kf-name-vic" style="color:${vicColor}">${esc(vicName)}</span>` +
-      `<span class="kf-time">${roundTimeFmt(round, k[K_TICK])}</span>` +
-      `</div>`;
-  }
+  el.className = 'kf-entry';
+  el.innerHTML = name(k[K_ATK], atkTeam) + wepIcon(k[K_WEP], atkTeam) +
+    '<span class="kf-victim">' + (k[K_HS] ? ICO_HS : '') + name(k[K_VIC], vicTeam) + '</span>';
   return el;
 }
 
 function updateKillFeed(round, tick) {
-  const kills    = (round.kills  || []).filter(k  => k[K_TICK]  <= tick);
-  const bombEvts = (round.bomb   || []).filter(ba => ba[BA_TICK] <= tick && ba[BA_ACT] >= 1 && ba[BA_ACT] <= 5);
-  const entries = [
-    ...kills.map(k     => ({ t: k[K_TICK],   type: 'kill', data: k  })),
-    ...bombEvts.map(ba => ({ t: ba[BA_TICK], type: 'bomb', data: ba })),
-  ].sort((a, b) => a.t - b.t);
+  const lifetime = FEED_HOLD_TICKS + FEED_FADE_TICKS;
+  const kills = (round.kills || []).filter(k => {
+    const age = tick - k[K_TICK];
+    return age >= 0 && age < lifetime;
+  }).sort((a, b) => a[K_TICK] - b[K_TICK]);
 
-  const sig = entries.map(e => e.t + e.type).join(',');
-  const feedEl = document.getElementById('killfeed');
-
-  if (sig !== lastFeedSig) {
-    lastFeedSig = sig;
-    feedEl.innerHTML = '';
-    for (const entry of entries.slice().reverse())
-      feedEl.appendChild(buildFeedEl(entry, round));
+  // Compare event identities so equal ticks across rounds cannot reuse stale rows.
+  const feed = document.getElementById('killfeed');
+  if (kills.length !== visibleKills.length || kills.some((k, i) => k !== visibleKills[i])) {
+    feed.replaceChildren(...kills.map(k => buildFeedEl(k, round)));
+    visibleKills = kills;
   }
-
-  for (const el of feedEl.children) {
-    const age = tick - parseInt(el.dataset.kt, 10);
-    el.style.opacity = age < 192 ? 1 : Math.max(0.25, 1 - (age - 192) / 512);
-  }
+  kills.forEach((k, i) => {
+    const age = tick - k[K_TICK];
+    feed.children[i].style.opacity = Math.min(1, (lifetime - age) / FEED_FADE_TICKS);
+  });
 }
 
 function getPlayerTeam(round, tick, pidx) {
@@ -2219,16 +2471,28 @@ function updateHealthPanel(players, round, fp) {
       const name  = (DEMO.players[ps[PS_IDX]] || {}).name || '?';
       const hp    = psAlive(ps) ? Math.max(0, ps[PS_HP]) : 0;
       const alive = psAlive(ps);
-      const hpPct = (hp / 100 * 100).toFixed(1) + '%';
-      const barColor = hp > 50 ? '#2ea043' : hp > 25 ? '#d29922' : '#f85149';
-      const nameColor = alive ? '#e6edf3' : '#555';
+      const hpPct = Math.min(100, hp) + '%';
       let row = container.children[i];
       if (!row) {
         row = document.createElement('div');
         row.className = 'hp-row';
+        // Keep the fill mounted between frames so width changes can ease smoothly.
+        row.innerHTML = `<div class="hp-main">
+          <div class="hp-bar"></div><span class="hp-val"></span>
+          <span class="hp-name"></span><span class="hp-money"></span>
+        </div><div class="hp-sub hp-gear"></div><div class="hp-sub"></div>`;
         container.appendChild(row);
       }
-      if (row.dataset.pidx !== String(ps[PS_IDX])) row.dataset.pidx = ps[PS_IDX];
+      const samePlayer = row.dataset.pidx === String(ps[PS_IDX]);
+      if (!samePlayer) {
+        row.dataset.pidx = ps[PS_IDX];
+        const playerName = row.querySelector('.hp-name');
+        playerName.textContent = playerName.title = name;
+      }
+      const bar = row.querySelector('.hp-bar');
+      bar.classList.toggle('animate', playing && fp > 0 && samePlayer);
+      bar.style.width = hpPct;
+      row.querySelector('.hp-val').textContent = alive ? hp : '✕';
       const armorHtml = alive
         ? (psHelmet(ps) ? '<span class="hp-armor hp-armor-kh">K+H</span>'
           : psKevlar(ps) ? '<span class="hp-armor hp-armor-k">K</span>'
@@ -2237,35 +2501,30 @@ function updateHealthPanel(players, round, fp) {
       let utilHtml = '';
       if (alive) {
         const u = ps[PS_UTIL] || 0;
-        const ui = (name, fallbackSvg, color, title) => {
-          if (WEP_SVG_ICONS[name]) return `<span class="hp-uico" style="color:${color}" title="${title}">${WEP_SVG_ICONS[name]}</span>`;
-          const src = WEP_IMGS[name];
-          return src
-            ? `<span class="hp-uico" title="${title}"><img src="${src}"></span>`
-            : `<span class="hp-uico" style="color:${color}" title="${title}">${fallbackSvg}</span>`;
-        };
+        const ui = (name, title) => `<span class="hp-uico" title="${title}">${wepIcon(name)}</span>`;
         let dots = '';
-        if (u & 1)       dots += ui('Smoke Grenade',    WEP_SVGS.smoke,   '#8b949e', 'Smoke');
-        if ((u>>1) & 1)  dots += ui('HE Grenade',       WEP_SVGS.he,      '#7ee787', 'HE');
+        if (u & 1) dots += ui('Smoke Grenade', 'Smoke');
+        if (u & 2) dots += ui('HE Grenade', 'HE');
         const fl = (u >> 2) & 3;
-        for (let f = 0; f < fl; f++) dots += ui('Flashbang', WEP_SVGS.flash, '#f0e030', 'Flash');
-        if ((u>>4) & 1)  dots += ui('Molotov Cocktail', WEP_SVGS.molotov, '#ff9800', 'Molotov');
-        if ((u>>5) & 1)  dots += ui('Decoy',            WEP_SVGS.decoy,   '#6e7681', 'Decoy');
+        for (let f = 0; f < fl; f++) dots += ui('Flashbang', 'Flash');
+        if (u & 16) dots += ui('Molotov Cocktail', 'Molotov');
+        if (u & 32) dots += ui('Decoy Grenade', 'Decoy');
         if (dots) utilHtml = `<span class="hp-util">${dots}</span>`;
       }
       const st = pm[ps[PS_IDX]] || {k:0, d:0, a:0};
       const money = ps[PS_MONEY] || 0;
-      const statsRow = `<div class="hp-sub"><span class="hp-rnd-stats"><span class="hp-rnd-k">${st.k}k</span><span class="hp-rnd-d">${st.d}d</span><span class="hp-rnd-a">${st.a}a</span><span class="hp-rnd-dmg">$${money}</span></span></div>`;
+      const statsRow = `<span class="hp-rnd-stats"><span class="hp-rnd-k">${st.k}k</span><span class="hp-rnd-d">${st.d}d</span><span class="hp-rnd-a">${st.a}a</span></span>`;
+      // Older and reduced formats may only identify the equipped item.
+      const active = ps[PS_WEP];
+      const category = WEP_CAT[WEP_ALIAS[active] || active];
+      const gun = ps[PS_FIREARM] || (['rifle','sniper','smg','heavy','shotgun','pistol'].includes(category) ? active : '');
+      const title = ps[PS_FIREARM] || (gun ? gun + ' (equipped only, inventory unavailable)' : '');
       const wepRow = alive
-        ? `<div class="hp-sub"><span class="hp-wep">${ps[PS_WEP] ? wepIcon(ps[PS_WEP], psTeam(ps)) : ''}</span>${utilHtml}${armorHtml}</div>`
+        ? `${armorHtml}<span class="hp-wep" title="${esc(title)}">${gun ? wepIcon(gun, psTeam(ps)) : ''}</span>${utilHtml}`
         : '';
-      const subHtml = wepRow + statsRow;
-      row.innerHTML =
-        `<div class="hp-main">` +
-        `<span class="hp-name" style="color:${nameColor}" title="${esc(name)}">${esc(name)}</span>` +
-        `<div class="hp-bar-wrap"><div class="hp-bar" style="width:${hpPct};background:${barColor}"></div></div>` +
-        `<span class="hp-val" style="color:${nameColor}">${alive ? hp : '✕'}</span>` +
-        `</div>` + subHtml;
+      row.querySelector('.hp-money').textContent = '$' + money;
+      row.querySelector('.hp-gear').innerHTML = wepRow;
+      row.lastElementChild.innerHTML = statsRow;
     });
   };
 
@@ -2280,34 +2539,32 @@ function esc(s) {
 // ── Timeline event markers ────────────────────────────────────────────────────
 function buildEventMarks(round) {
   const container = document.getElementById('event-marks');
-  container.innerHTML = '';
+  container.replaceChildren();
+  const timeline = document.getElementById('timeline');
+  timeline.style.removeProperty('--plant');
+  timeline.style.removeProperty('--end');
   if (!round || round.frames.length < 2) return;
-  const startTick = round.frames[0].tick;
-  const endTick   = round.frames[round.frames.length - 1].tick;
-  const span = endTick - startTick;
-  if (span <= 0) return;
 
-  const pct = t => (Math.max(0, Math.min(1, (t - startTick) / span)) * 100).toFixed(2) + '%';
-
-  // Kill markers
+  // Match onScrub even when the time between samples varies.
+  const pct = tick => 100 * framePosAtTick(round, tick) / (round.frames.length - 1) + '%';
   for (const k of (round.kills || [])) {
     const team = getPlayerTeam(round, k[K_TICK], k[K_ATK]);
-    const el = document.createElement('div');
+    const el = document.createElement('span');
     el.className = 'ev-mark';
     el.style.left = pct(k[K_TICK]);
-    el.style.background = team === 'CT' ? CT_COLOR : T_COLOR;
+    el.style.color = team === 'CT' ? CT_COLOR : T_COLOR;
+    el.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M8 1C4 1 1 3.6 1 7v2q0 2 3 2.5V15h2v-2h1v2h2v-2h1v2h2v-3.5Q15 11 15 9V7c0-3.4-3-6-7-6ZM3 7.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0Zm6 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM8 9l-1 2h2Z"/>
+    </svg>`;
     container.appendChild(el);
   }
-  // Bomb markers
-  const bombColors = ['#ffd700','#ffd700','#4fc3f7','#2ea043','#f85149'];
-  for (const ba of (round.bomb || [])) {
-    const el = document.createElement('div');
-    el.className = 'ev-mark';
-    el.style.left = pct(ba[BA_TICK]);
-    el.style.width = '3px';
-    el.style.background = bombColors[ba[BA_ACT]] || '#888';
-    container.appendChild(el);
-  }
+
+  const bomb = round.bomb || [];
+  const plant = bomb.find(b => b[BA_ACT] === 1);
+  if (!plant) return;
+  const end = bomb.find(b => b[BA_TICK] >= plant[BA_TICK] && (b[BA_ACT] === 3 || b[BA_ACT] === 4));
+  timeline.style.setProperty('--plant', pct(plant[BA_TICK]));
+  if (end) timeline.style.setProperty('--end', pct(end[BA_TICK]));
 }
 
 // ── Playback ──────────────────────────────────────────────────────────────────
@@ -2383,7 +2640,7 @@ function gotoRound(next) {
   framePos  = 0;
   playing   = false;
   document.getElementById('killfeed').innerHTML = '';
-  lastFeedSig = '';
+  visibleKills = [];
   updatePlayBtn();
   updateRoundLabel();
   updateRoundStrip();
@@ -2443,6 +2700,7 @@ function updateRoundStrip() {
     b.classList.toggle('f-out',   !stack.on && !filterMatch(i));
   });
   buildFilterBar();
+  document.querySelector('.rnd-btn.active')?.scrollIntoView({block:'nearest', inline:'nearest'});
 }
 
 // ── Round filter ──────────────────────────────────────────────────────────────
@@ -2527,6 +2785,7 @@ function buildFilterBar() {
     }
     html += '<div class="rnd-half"></div>';
   }
+  if (html) html = `<div id="filter-options">${html}</div>`;
   const n = filterOn() ? ' · ' + played.filter(ri => filterMatch(ri)).length : '';
   html += `<button id="filter-btn" class="mode-btn${filt.open ? ' active' : ''}" title="${
     filt.open ? 'Clear and close the filter (F)' : 'Filter rounds (F)'}" onclick="toggleFilter()">Filter${n}</button>`;
@@ -2538,8 +2797,8 @@ function updateRoundLabel() {
   const suffix = r && r.w && !r.void ? ' · ' + r.w : '';
   const total = r && (r.knife || r.void || r.no) ? '' : '/' + roundNumber(DEMO.rounds.length - 1);
   document.getElementById('round-lbl').textContent = roundName(roundIdx) + total + suffix;
-  document.getElementById('ct-score').textContent = 'CT ' + (r ? r.cts : 0);
-  document.getElementById('t-score').textContent  = 'T '  + (r ? r.ts  : 0);
+  document.getElementById('ct-score').textContent = (r ? r.cts : 0);
+  document.getElementById('t-score').textContent  = (r ? r.ts  : 0);
 }
 
 function onScrub(val) {
@@ -2564,7 +2823,10 @@ function setSpeed(s, btn) {
   btn.classList.add('active');
 }
 
+let pendingLevelClick;
 function toggleLevel() {
+  clearTimeout(pendingLevelClick);
+  if (!DEMO?.has_lower) return;
   showLower = !showLower;
   const btn = document.getElementById('level-btn');
   btn.textContent = showLower ? 'Lower' : 'Upper';
@@ -2573,8 +2835,10 @@ function toggleLevel() {
 }
 
 function onMouseMove(e) {
+  // A drag that returns to its starting point is still a drag.
+  if (stack.down && Math.hypot(e.clientX - stack.down[0], e.clientY - stack.down[1]) > 4) stack.down = null;
   const rect = canvas.getBoundingClientRect();
-  const scale = canvas.width / rect.width;
+  const scale = viewWidth / rect.width;
   if (curStroke) {
     const [cx, cy] = canvasPos(e);
     curStroke.pts.push(c2n(cx, cy));
@@ -2583,14 +2847,14 @@ function onMouseMove(e) {
   }
   if (dragging) {
     panX = dragPanX + (e.clientX - dragStartX) * scale;
-    panY = dragPanY + (e.clientY - dragStartY) * scale;
+    panY = dragPanY + (e.clientY - dragStartY) * (viewHeight / rect.height);
     clampPan();
     if (!playing) render();
     return;
   }
   mousePos = {
     x: (e.clientX - rect.left) * scale,
-    y: (e.clientY - rect.top)  * (canvas.height / rect.height),
+    y: (e.clientY - rect.top)  * (viewHeight / rect.height),
   };
   if (!playing) render();
 }
@@ -2598,18 +2862,15 @@ function onMouseMove(e) {
 // ── Zoom / pan interactions ───────────────────────────────────────────────────
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
-  const rect = canvas.getBoundingClientRect();
-  const scale = canvas.width / rect.width;
-  const mx = (e.clientX - rect.left) * scale;
-  const my = (e.clientY - rect.top)  * (canvas.height / rect.height);
+  const [mx, my] = canvasPos(e);
   const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
   const newZoom = Math.max(1, Math.min(8, zoom * factor));
   if (newZoom !== zoom) {
-    panX = mx - (mx - canvas.width  / 2 - panX) * (newZoom / zoom) - canvas.width  / 2;
-    panY = my - (my - canvas.height / 2 - panY) * (newZoom / zoom) - canvas.height / 2;
+    panX = mx - (mx - viewWidth  / 2 - panX) * (newZoom / zoom) - viewWidth  / 2;
+    panY = my - (my - viewHeight / 2 - panY) * (newZoom / zoom) - viewHeight / 2;
     zoom = newZoom;
     clampPan();
-    canvas.style.cursor = zoom > 1 ? 'grab' : 'crosshair';
+    canvas.style.cursor = zoom > 1 ? 'grab' : '';
     if (!playing) render();
   }
 }, { passive: false });
@@ -2634,24 +2895,35 @@ document.addEventListener('mouseup', () => {
   if (curStroke) { strokes.push(curStroke); curStroke = null; if (!playing) render(); }
   if (dragging) {
     dragging = false;
-    canvas.style.cursor = zoom > 1 ? 'grab' : 'crosshair';
+    canvas.style.cursor = zoom > 1 ? 'grab' : '';
   }
 });
 
-// Stacked rounds mode: a click (not a pan) on a ghost or a death mark opens that round.
+// A plain map click swaps floors. Stack targets keep their existing actions.
 canvas.addEventListener('click', e => {
-  if (!stack.on || drawMode || !stack.down) return;
-  if (Math.abs(e.clientX - stack.down[0]) + Math.abs(e.clientY - stack.down[1]) > 4) return;
-  const [x, y] = canvasPos(e);
-  if (stillOn()) {
-    const g = utilGroupAt(x, y);  // only the utility view has groups
-    if (g) { utilIsolate(g); return; }
-    const h = utilHitAt(x, y);
-    if (h) openStackRound(h.tr.ri, Math.max(0, h.n.st - UTIL_LEAD_TICKS));
-    return;
+  const down = stack.down;
+  stack.down = null;
+  if (e.button !== 0 || drawMode || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  if (stack.on) {
+    const [x, y] = canvasPos(e);
+    if (stillOn()) {
+      const g = utilGroupAt(x, y);
+      if (g) return utilIsolate(g);
+      const h = utilHitAt(x, y);
+      if (h) return openStackRound(h.tr.ri, Math.max(0, h.n.st - UTIL_LEAD_TICKS));
+    } else {
+      const hit = stackHitAt(x, y);
+      if (hit) return openStackRound(hit.tr.ri);
+    }
   }
-  const hit = stackHitAt(x, y);
-  if (hit) openStackRound(hit.tr.ri);
+  if (!DEMO?.has_lower) return;
+  // When zoomed, give a double-click time to reset the view without switching.
+  if (zoom > 1) {
+    clearTimeout(pendingLevelClick);
+    pendingLevelClick = setTimeout(toggleLevel, 250);
+  } else {
+    toggleLevel();
+  }
 });
 
 // After Stack was pressed with no player yet, a player row enters stacked rounds mode for
@@ -2669,9 +2941,10 @@ document.getElementById('stack-list').addEventListener('click', e => {
 });
 
 canvas.addEventListener('dblclick', () => {
+  clearTimeout(pendingLevelClick);
   if (drawMode) return;
   zoom = 1; panX = 0; panY = 0;
-  canvas.style.cursor = 'crosshair';
+  canvas.style.cursor = '';
   render();
 });
 
@@ -2679,7 +2952,7 @@ canvas.addEventListener('mouseleave', () => {
   if (curStroke) { strokes.push(curStroke); curStroke = null; }
   mousePos = null;
   tooltip.style.display = 'none';
-  if (dragging) { dragging = false; canvas.style.cursor = zoom > 1 ? 'grab' : 'crosshair'; }
+  if (dragging) { dragging = false; canvas.style.cursor = zoom > 1 ? 'grab' : ''; }
   if (stack.on && !playing) render();  // clears the hover ring and the pointer cursor
 });
 

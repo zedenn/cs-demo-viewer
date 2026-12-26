@@ -69,7 +69,7 @@ type Frame struct {
 }
 
 // PlayerState is one player's state at a sampled tick, serialized as a compact JSON array:
-// [idx, flags, hp, x, y, z, yaw, weapon, utility, money]
+// [idx, flags, hp, x, y, z, yaw, weapon, utility, money, optional carried firearm]
 // flags bits: 0=dead, 1=T(vs CT), 2=bomb carrier, 3=has kevlar, 4=has helmet
 // utility bits: 0=smoke, 1=HE, 2-3=flash count (0-2), 4=molotov/incendiary, 5=decoy
 type PlayerState struct {
@@ -83,10 +83,15 @@ type PlayerState struct {
 	Weapon  string
 	Utility int
 	Money   int
+	Firearm string // Most valuable carried gun, independent of the active item.
 }
 
 func (ps PlayerState) MarshalJSON() ([]byte, error) {
-	return json.Marshal([]any{ps.Idx, ps.Flags, ps.HP, ps.X, ps.Y, ps.Z, ps.Yaw, ps.Weapon, ps.Utility, ps.Money})
+	state := []any{ps.Idx, ps.Flags, ps.HP, ps.X, ps.Y, ps.Z, ps.Yaw, ps.Weapon, ps.Utility, ps.Money}
+	if ps.Firearm != "" {
+		state = append(state, ps.Firearm)
+	}
+	return json.Marshal(state)
 }
 
 // Kill is serialized as a compact JSON array:
@@ -121,7 +126,7 @@ func (k Kill) MarshalJSON() ([]byte, error) {
 }
 
 // BombAction is serialized as a compact JSON array: [tick, action, x, y, site]
-// action: 0=plant_begin, 1=planted, 2=defuse_begin, 3=defused, 4=exploded, 5=dropped, 6=pickup
+// action: 0=plant_begin, 1=planted, 2=defuse_begin, 3=defused, 4=exploded, 5=dropped, 6=pickup, 7=defuse_aborted
 type BombAction struct {
 	Tick   int
 	Action int
@@ -296,10 +301,21 @@ func Parse(r io.Reader) (_ *DemoData, err error) {
 			if aw := pl.ActiveWeapon(); aw != nil && aw.Type != common.EqUnknown {
 				wep = aw.Type.String()
 			}
+			var firearm string
 			var util int
 			for _, w := range pl.Weapons() {
 				if w == nil {
 					continue
+				}
+				// Competitive inventories hold one primary and one pistol.
+				// Every primary costs more than any pistol.
+				switch w.Type.Class() {
+				case common.EqClassRifle, common.EqClassSMG, common.EqClassHeavy:
+					firearm = w.Type.String()
+				case common.EqClassPistols:
+					if firearm == "" {
+						firearm = w.Type.String()
+					}
 				}
 				switch w.Type {
 				case common.EqSmoke:
@@ -325,6 +341,7 @@ func Parse(r io.Reader) (_ *DemoData, err error) {
 				Z:       iround(pos.Z),
 				Yaw:     iround(float64(pl.ViewDirectionX())),
 				Weapon:  wep,
+				Firearm: firearm,
 				Utility: util,
 				Money:   pl.Money(),
 			})
@@ -495,6 +512,14 @@ func Parse(r io.Reader) (_ *DemoData, err error) {
 		}
 		tick := p.GameState().IngameTick()
 		cur.Bomb = append(cur.Bomb, BombAction{Tick: tick, Action: 2, X: bombX, Y: bombY, Site: bombSite})
+	})
+
+	p.RegisterEventHandler(func(e events.BombDefuseAborted) {
+		if cur == nil || len(cur.Bomb) == 0 || cur.Bomb[len(cur.Bomb)-1].Action != 2 {
+			return
+		}
+		tick := p.GameState().IngameTick()
+		cur.Bomb = append(cur.Bomb, BombAction{Tick: tick, Action: 7, X: bombX, Y: bombY, Site: bombSite})
 	})
 
 	p.RegisterEventHandler(func(e events.BombDefused) {
