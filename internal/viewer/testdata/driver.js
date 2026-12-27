@@ -59,6 +59,14 @@
     check(pixels() !== before, 'nothing moved on the map');
     key('Space');
     check(!playing, 'still playing');
+    scrub(200);
+    check(!playing, 'scrubbing resumed paused playback');
+    $('play-btn').click();
+    scrub(400);
+    const afterSeek = framePos;
+    check(playing, 'scrubbing paused playback');
+    await until(() => framePos > afterSeek, 'playback to continue after scrubbing');
+    key('Space');
 
     for (let i = 0; i < n; i++) {
       step = 'round ' + (i + 1);
